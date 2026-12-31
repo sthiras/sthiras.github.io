@@ -44,7 +44,7 @@ small,.tag,.sender,.p-sub,.rm{font-size:4cqw;font-weight:400}
 .photo-fallback.show{background:#181818;display:grid;height:100%;align-content:center;color:white;font-size:15px}
 .tall.photo-box{height:min(42dvh,92cqw);border-radius:48% 48% 4% 4%;transform:rotate(3deg);margin:0 3cqw}
 .tall.photo-box img{object-fit:cover}
-.photo-box:not(.tall) img{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%;border-radius:clamp(12px,4cqw,20px)}
+.photo-box:not(.tall):not(.compact) img{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%;border-radius:clamp(12px,4cqw,20px)}
 
 .tape,.name{background:var(--ac);color:var(--bg);transform:rotate(-4deg);padding:8px 2px;margin:-7cqw -8cqw 4cqw;font-weight:500}
 .switcher{flex-wrap:wrap;margin-top:8px;justify-content:center}
@@ -57,9 +57,9 @@ small,.tag,.sender,.p-sub,.rm{font-size:4cqw;font-weight:400}
 .right .bubble{background:#17141a;color:white;border-radius:21px 3px 21px 21px}
 .portrait{position:relative;isolation:isolate;width:min(48cqw,24dvh);align-self:center;margin-block:5cqw 0}
 .portrait:before{inset:-16%;width:132%;background:repeating-conic-gradient(var(--ac) 0 10deg,transparent 10deg 20deg)}
-.compact.photo-box{height:auto;aspect-ratio:1;border-radius:0}
-
-.name{align-self:center;margin:2cqw 0 0;padding:3px 22px;font-size:8cqw}
+.compact.photo-box{height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 5px var(--ac)}
+.compact img{position:absolute;width:var(--w);height:auto;max-width:none;left:50%;top:50%;transform:translate(var(--x),var(--y))}
+.name{align-self:center;margin:-7cqw 0 0;padding:3px 22px;font-size:8cqw}
 .reveal-panel.open,.quiz-result.show{display:block;animation:pop .32s ease-out}
 .reveal-panel .bubble{background:var(--ac);color:var(--bg);font-size:5.6cqw}
 .active h2,.active .bubble-row,.active .quote-text,.active big,.active .photo-wrap{animation:pop .4s cubic-bezier(.18,.83,.38,1.2) both}
@@ -385,7 +385,7 @@ small,.tag,.sender,.p-sub,.rm{font-size:4cqw;font-weight:400}
         </div><div class="chat-stack"><div class="bubble-row"><span class="sender">Magic</span><div class="bubble pink">คริสมาสสีแดงที่ไทย:ฝุ่นแดง</div></div><div class="bubble-row right"><span class="sender">sutasinee</span><div class="bubble">รูปที่แม่น้ำเจ้าพระยาเหมือนทุกคนเมายา</div></div><div class="bubble-row"><span class="sender">Sthira</span><div class="bubble sun">555ล่องลอย</div></div></div></article>
 
     <!-- 10: Funniest Moment — Sthira -->
-    <article class="slide t-m-sthira" data-theme="light"><div class="portrait"><div class="photo-wrap">
+    <article class="slide t-m-sthira" data-theme="light"><div class="portrait" style="--w:207.1795%;--x:-27.2277%;--y:-48.4722%"><div class="photo-wrap">
         <div class="photo-box compact">
           <img
             data-id="P0791"
@@ -403,7 +403,7 @@ small,.tag,.sender,.p-sub,.rm{font-size:4cqw;font-weight:400}
     </article>
 
     <!-- 11: Funniest Moment — sutasinee -->
-    <article class="slide t-m-suta" data-theme="light"><div class="portrait"><div class="photo-wrap">
+    <article class="slide t-m-suta" data-theme="light"><div class="portrait" style="--w:443.9560%;--x:-44.0594%;--y:-58.3333%"><div class="photo-wrap">
         <div class="photo-box compact">
           <img
             data-id="P0791"
@@ -421,7 +421,7 @@ small,.tag,.sender,.p-sub,.rm{font-size:4cqw;font-weight:400}
     </article>
 
     <!-- 12: Funniest Moment — Magic -->
-    <article class="slide t-m-magic" data-theme="light"><div class="portrait"><div class="photo-wrap">
+    <article class="slide t-m-magic" data-theme="light"><div class="portrait" style="--w:453.9326%;--x:-62.3762%;--y:-49.3056%"><div class="photo-wrap">
         <div class="photo-box compact">
           <img
             data-id="P0791"
@@ -448,7 +448,7 @@ small,.tag,.sender,.p-sub,.rm{font-size:4cqw;font-weight:400}
     </article>
 
     <!-- 13: Funniest Moment — ging -->
-    <article class="slide t-m-ging" data-theme="light"><div class="portrait"><div class="photo-wrap">
+    <article class="slide t-m-ging" data-theme="light"><div class="portrait" style="--w:374.0741%;--x:-86.6337%;--y:-56.8056%"><div class="photo-wrap">
         <div class="photo-box compact">
           <img
             data-id="P0791"
