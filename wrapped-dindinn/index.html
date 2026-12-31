@@ -4,788 +4,85 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>dindinn Wrapped 2026</title>
-<style>
-  :root {
-    --ink: #1A1B2E;
-    --ink-soft: #434663;
-    --paper: #FFF9EE;
-    --paper-alt: #FFF3DA;
-    --card: #FFFFFF;
-    --coral: #FF5C39;
-    --sun: #FFD166;
-    --mint: #2CC896;
-    --sky: #0EA5E9;
-    --berry: #E11D62;
-    --pine: #166534;
-    --indigo: #4F46E5;
-    --line-green: #C9F5A8;
-    --shadow: 4px 4px 0 #1A1B2E;
-    --shadow-sm: 2.5px 2.5px 0 #1A1B2E;
-    --radius: 20px;
-    --font: -apple-system, BlinkMacSystemFont, "Sukhumvit Set", "Noto Sans Thai", "Sarabun", "Thonburi", "Leelawadee UI", "Segoe UI", Tahoma, sans-serif;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-  html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    background: #1B1D2E;
-    background-image:
-      radial-gradient(rgba(255,209,102,0.14) 1.5px, transparent 1.5px),
-      radial-gradient(rgba(255,92,57,0.12) 1.5px, transparent 1.5px);
-    background-size: 28px 28px;
-    background-position: 0 0, 14px 14px;
-    color: var(--ink);
-    font-family: var(--font);
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  /* Main 9:16 mobile stage */
-  .stage {
-    position: relative;
-    width: 100%;
-    height: 100dvh;
-    height: 100vh;
-    max-width: 440px;
-    max-height: 920px;
-    background: var(--paper);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
-  }
-
-  @media (min-width: 500px) {
-    .stage {
-      height: min(94vh, 840px);
-      aspect-ratio: 9 / 16;
-      width: auto;
-      max-width: 96vw;
-      border-radius: 28px;
-      border: 3px solid var(--ink);
-    }
-  }
-
-  /* Top story bar */
-  .topbar {
-    position: relative;
-    z-index: 20;
-    padding: calc(env(safe-area-inset-top, 0px) + 10px) 12px 6px;
-    flex-shrink: 0;
-  }
-
-  .progress {
-    display: grid;
-    grid-template-columns: repeat(20, 1fr);
-    gap: 3px;
-    margin-bottom: 6px;
-  }
-
-  .seg {
-    height: 4px;
-    border-radius: 99px;
-    background: rgba(26,27,46,0.18);
-    overflow: hidden;
-    transition: background 0.25s ease;
-  }
-
-  .seg.dark-mode { background: rgba(255,255,255,0.28); }
-  .seg.done { background: var(--coral); }
-  .seg.current { background: var(--sun); }
-  .stage.is-dark .seg.done { background: var(--mint); }
-  .stage.is-dark .seg.current { background: var(--sun); }
-
-  .meta-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    opacity: 0.82;
-    padding: 0 2px;
-  }
-
-  .brand-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .brand-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--coral);
-    border: 1.5px solid currentColor;
-  }
-
-  /* Slides container */
-  .slides {
-    position: relative;
-    flex: 1;
-    min-height: 0;
-    overflow: hidden;
-  }
-
-  .slide {
-    position: absolute;
-    inset: 0;
-    padding: 6px 16px calc(env(safe-area-inset-bottom, 0px) + 64px);
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-    opacity: 0;
-    pointer-events: none;
-    transform: translateX(26px);
-    transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .slide.active {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateX(0);
-    z-index: 2;
-  }
-
-  .slide.exit-left {
-    opacity: 0;
-    transform: translateX(-26px);
-  }
-
-  /* Slide background themes (scrapbook dot-grid + vibrant washes) */
-  .t-cover {
-    background:
-      radial-gradient(rgba(26,27,46,0.06) 1.2px, transparent 1.2px) 0 0 / 18px 18px,
-      linear-gradient(165deg, #FFF7E0 0%, #FFE4B5 52%, #FFD6C9 100%);
-  }
-  .t-night {
-    background:
-      radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px) 0 0 / 20px 20px,
-      linear-gradient(165deg, #161932 0%, #1F254A 65%, #121528 100%);
-    color: #FFF9EE;
-  }
-  .t-chat {
-    background:
-      radial-gradient(rgba(26,27,46,0.06) 1.2px, transparent 1.2px) 0 0 / 16px 16px,
-      linear-gradient(165deg, #EFFCE8 0%, #FFF9EE 60%, #FFEEDB 100%);
-  }
-  .t-pool {
-    background:
-      radial-gradient(rgba(14,165,233,0.12) 1.2px, transparent 1.2px) 0 0 / 18px 18px,
-      linear-gradient(165deg, #DCF4FF 0%, #EFFAFF 55%, #C7ECFF 100%);
-  }
-  .t-green {
-    background:
-      radial-gradient(rgba(21,128,61,0.1) 1.2px, transparent 1.2px) 0 0 / 18px 18px,
-      linear-gradient(165deg, #E2FBE9 0%, #F4FEF6 55%, #D3F4D9 100%);
-  }
-  .t-gallery {
-    background:
-      radial-gradient(rgba(234,88,12,0.09) 1.2px, transparent 1.2px) 0 0 / 18px 18px,
-      linear-gradient(165deg, #FFF0DF 0%, #FFF9EE 55%, #FFE2C7 100%);
-  }
-  .t-bike {
-    background:
-      radial-gradient(rgba(34,197,94,0.16) 1px, transparent 1px) 0 0 / 20px 20px,
-      linear-gradient(165deg, #0D1426 0%, #17233F 62%, #0C1B2A 100%);
-    color: #F8FAFC;
-  }
-  .t-xmas {
-    background:
-      radial-gradient(rgba(22,101,52,0.1) 1.2px, transparent 1.2px) 0 0 / 18px 18px,
-      linear-gradient(165deg, #FDECEC 0%, #FFF8EE 52%, #E1F5E8 100%);
-  }
-  .t-m-sthira { background: linear-gradient(165deg, #EAE8FF 0%, #FFF9EE 60%, #DDD8FE 100%); }
-  .t-m-suta   { background: linear-gradient(165deg, #FFE8DF 0%, #FFF9EE 60%, #FFD5C2 100%); }
-  .t-m-magic  { background: linear-gradient(165deg, #DCF8F1 0%, #FFF9EE 60%, #C2F0E4 100%); }
-  .t-m-ging   { background: linear-gradient(165deg, #FCE7F3 0%, #FFF9EE 60%, #FBD1E8 100%); }
-  .t-quiz {
-    background:
-      radial-gradient(rgba(26,27,46,0.06) 1.2px, transparent 1.2px) 0 0 / 16px 16px,
-      linear-gradient(165deg, #FFF8DE 0%, #FFF9EE 55%, #E7F0FF 100%);
-  }
-  .t-score {
-    background:
-      radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px) 0 0 / 18px 18px,
-      linear-gradient(165deg, #1E1B4B 0%, #312E81 58%, #161932 100%);
-    color: #FFF9EE;
-  }
-  .t-end {
-    background:
-      radial-gradient(rgba(255,209,102,0.15) 1.2px, transparent 1.2px) 0 0 / 20px 20px,
-      linear-gradient(165deg, #1F1B38 0%, #3B1F3A 58%, #1B1D2E 100%);
-    color: #FFF9EE;
-  }
-
-  /* Scrapbook typography & elements */
-  .tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    align-self: flex-start;
-    padding: 4px 10px;
-    font-size: 11px;
-    font-weight: 800;
-    border-radius: 99px;
-    border: 2px solid var(--ink);
-    background: var(--sun);
-    color: var(--ink);
-    box-shadow: var(--shadow-sm);
-    letter-spacing: 0.02em;
-  }
-
-  .tag.coral { background: var(--coral); color: #FFF; }
-  .tag.mint  { background: var(--mint); color: var(--ink); }
-  .tag.sky   { background: var(--sky); color: #FFF; }
-  .tag.green { background: #16A34A; color: #FFF; }
-  .tag.berry { background: var(--berry); color: #FFF; }
-  .tag.indigo{ background: var(--indigo); color: #FFF; }
-  .tag.white { background: #FFF; color: var(--ink); }
-
-  h1.hero-title {
-    margin: 2px 0 0;
-    font-size: clamp(24px, 6.8vw, 30px);
-    line-height: 1.24;
-    font-weight: 900;
-    letter-spacing: -0.015em;
-  }
-
-  h2.title {
-    margin: 0;
-    font-size: clamp(20px, 5.4vw, 24px);
-    line-height: 1.25;
-    font-weight: 900;
-    letter-spacing: -0.01em;
-  }
-
-  p.lead {
-    margin: 0;
-    font-size: 13.5px;
-    line-height: 1.48;
-    font-weight: 500;
-    opacity: 0.9;
-  }
-
-  .card {
-    background: var(--card);
-    color: var(--ink);
-    border: 2.5px solid var(--ink);
-    border-radius: var(--radius);
-    padding: 12px 13px;
-    box-shadow: var(--shadow);
-  }
-
-  .card.soft-dark {
-    background: rgba(255,255,255,0.1);
-    color: #FFF9EE;
-    border: 2px solid rgba(255,255,255,0.28);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.24);
-  }
-
-  /* Photo polaroid frame (NO text overlapping face, full aspect contain) */
-  .photo-wrap {
-    position: relative;
-    background: #FFF;
-    border: 2.5px solid var(--ink);
-    border-radius: 18px;
-    padding: 8px 8px 9px;
-    box-shadow: var(--shadow);
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-
-  .stage.is-dark .photo-wrap {
-    background: #101526;
-    border-color: rgba(255,255,255,0.4);
-    color: #F8FAFC;
-    box-shadow: 0 10px 26px rgba(0,0,0,0.4);
-  }
-
-  .photo-box {
-    position: relative;
-    width: 100%;
-    height: clamp(185px, 31vh, 260px);
-    background: linear-gradient(110deg, #EFECE6 8%, #F8F6F1 18%, #EFECE6 33%);
-    background-size: 200% 100%;
-    animation: shimmer 1.6s linear infinite;
-    border-radius: 12px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: zoom-in;
-  }
-
-  .stage.is-dark .photo-box {
-    background: linear-gradient(110deg, #1E2540 8%, #283154 18%, #1E2540 33%);
-    background-size: 200% 100%;
-  }
-
-  .photo-box.compact { height: clamp(150px, 24vh, 198px); }
-  .photo-box.tall    { height: clamp(220px, 36vh, 305px); }
-  .photo-box.loaded  { animation: none; background: rgba(26,27,46,0.06); }
-  .stage.is-dark .photo-box.loaded { background: rgba(0,0,0,0.35); }
-
-  .photo-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-    transition: opacity 0.22s ease;
-  }
-
-  .photo-box img.is-hidden { display: none; }
-
-  .photo-fallback {
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 8px;
-    padding: 14px;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--ink-soft);
-  }
-  .stage.is-dark .photo-fallback { color: #CBD5E1; }
-  .photo-fallback.show { display: flex; }
-
-  .photo-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: 11.5px;
-    line-height: 1.3;
-    font-weight: 600;
-    color: var(--ink-soft);
-  }
-  .stage.is-dark .photo-foot { color: #CBD5E1; }
-
-  .btn-orig {
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 5px 9px;
-    border-radius: 99px;
-    border: 1.8px solid var(--ink);
-    background: var(--paper-alt);
-    color: var(--ink);
-    text-decoration: none;
-    font-size: 10.5px;
-    font-weight: 800;
-    white-space: nowrap;
-  }
-  .btn-orig:active { transform: translateY(1px); }
-  .stage.is-dark .btn-orig {
-    border-color: rgba(255,255,255,0.5);
-    background: rgba(255,255,255,0.14);
-    color: #FFF;
-  }
-
-  /* Photo switcher pills */
-  .switcher {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-  }
-
-  .sw-btn {
-    padding: 5px 9px;
-    border-radius: 99px;
-    border: 1.8px solid var(--ink);
-    background: #FFF;
-    color: var(--ink);
-    font-family: var(--font);
-    font-size: 11px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: transform 0.12s ease, background 0.15s ease;
-  }
-  .sw-btn.active { background: var(--ink); color: #FFF; }
-  .stage.is-dark .sw-btn {
-    border-color: rgba(255,255,255,0.38);
-    background: rgba(255,255,255,0.1);
-    color: #FFF;
-  }
-  .stage.is-dark .sw-btn.active { background: var(--sun); color: var(--ink); border-color: var(--sun); }
-
-  /* Member reference index pills below P0791 */
-  .member-legend {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 5px;
-  }
-
-  .m-pill {
-    text-align: center;
-    padding: 5px 2px;
-    border-radius: 10px;
-    border: 1.8px solid rgba(26,27,46,0.22);
-    background: #F7F4EC;
-    color: var(--ink-soft);
-    font-size: 10.5px;
-    font-weight: 700;
-    line-height: 1.25;
-  }
-  .m-pill strong { display: block; font-size: 11.5px; }
-  .m-pill.is-focus {
-    border-color: var(--ink);
-    background: var(--sun);
-    color: var(--ink);
-    box-shadow: 2px 2px 0 var(--ink);
-    transform: translateY(-1px);
-  }
-  .m-pill.focus-coral { background: var(--coral); color: #FFF; }
-  .m-pill.focus-mint  { background: var(--mint); color: var(--ink); }
-  .m-pill.focus-berry { background: var(--berry); color: #FFF; }
-  .m-pill.focus-indigo{ background: var(--indigo); color: #FFF; }
-
-  /* Chat bubbles */
-  .chat-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-
-  .bubble-row {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
-  }
-  .bubble-row.right { align-items: flex-end; }
-
-  .sender {
-    font-size: 10.5px;
-    font-weight: 800;
-    opacity: 0.78;
-    padding: 0 5px;
-  }
-
-  .bubble {
-    max-width: 92%;
-    padding: 8px 12px;
-    border-radius: 16px;
-    border: 2px solid var(--ink);
-    background: #FFF;
-    color: var(--ink);
-    font-size: 13px;
-    line-height: 1.42;
-    font-weight: 600;
-    box-shadow: 2px 2px 0 rgba(26,27,46,0.9);
-  }
-  .bubble-row.right .bubble { background: var(--line-green); }
-  .bubble.sun { background: #FFF2C2; }
-  .bubble.pink { background: #FFE4EE; }
-  .bubble.blue { background: #E0F2FE; }
-  .stage.is-dark .bubble {
-    border-color: rgba(255,255,255,0.38);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.28);
-  }
-
-  .slide.active .bubble-row { animation: popIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .slide.active .bubble-row:nth-child(2) { animation-delay: 0.08s; }
-  .slide.active .bubble-row:nth-child(3) { animation-delay: 0.16s; }
-  .slide.active .bubble-row:nth-child(4) { animation-delay: 0.24s; }
-
-  /* Reveal box for funny moments */
-  .reveal-btn {
-    width: 100%;
-    padding: 12px 14px;
-    border-radius: 16px;
-    border: 2.5px solid var(--ink);
-    background: var(--coral);
-    color: #FFF;
-    font-family: var(--font);
-    font-size: 13.5px;
-    font-weight: 900;
-    cursor: pointer;
-    box-shadow: var(--shadow);
-    transition: transform 0.12s ease, box-shadow 0.12s ease;
-  }
-  .reveal-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
-  .reveal-btn.indigo { background: var(--indigo); }
-  .reveal-btn.mint   { background: var(--mint); color: var(--ink); }
-  .reveal-btn.berry  { background: var(--berry); }
-
-  .reveal-panel {
-    display: none;
-    flex-direction: column;
-    gap: 7px;
-  }
-  .reveal-panel.open {
-    display: flex;
-    animation: popIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  /* Stats UI */
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 9px;
-  }
-
-  .kpi {
-    border-radius: 16px;
-    padding: 11px 12px;
-    border: 2px solid rgba(255,255,255,0.22);
-    background: rgba(255,255,255,0.09);
-  }
-  .kpi .num {
-    font-size: 28px;
-    font-weight: 900;
-    line-height: 1.08;
-    font-variant-numeric: tabular-nums;
-    color: var(--sun);
-  }
-  .kpi.mint .num { color: var(--mint); }
-  .kpi.coral .num { color: #FF8C73; }
-  .kpi.sky .num { color: #67E8F9; }
-  .kpi .lbl {
-    font-size: 11px;
-    line-height: 1.32;
-    margin-top: 3px;
-    opacity: 0.88;
-  }
-
-  .month-chart {
-    display: grid;
-    grid-template-columns: repeat(11, 1fr);
-    gap: 4px;
-    align-items: end;
-    height: 118px;
-    padding: 8px 4px 2px;
-  }
-  .m-col {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 3px;
-    height: 100%;
-  }
-  .m-val { font-size: 9px; font-weight: 700; opacity: 0.8; font-variant-numeric: tabular-nums; }
-  .m-bar {
-    width: 100%;
-    border-radius: 6px 6px 2px 2px;
-    background: #8B9EFF;
-    min-height: 6px;
-    transition: height 0.5s ease;
-  }
-  .m-bar.peak { background: var(--coral); }
-  .m-bar.second { background: var(--sun); }
-  .m-lbl { font-size: 9px; font-weight: 800; opacity: 0.78; }
-
-  .person-bars { display: flex; flex-direction: column; gap: 9px; }
-  .p-row { display: flex; flex-direction: column; gap: 3px; }
-  .p-head { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 800; }
-  .p-track {
-    width: 100%;
-    height: 14px;
-    border-radius: 99px;
-    background: rgba(255,255,255,0.14);
-    overflow: hidden;
-  }
-  .p-fill { height: 100%; border-radius: 99px; }
-  .p-sub { font-size: 10.5px; opacity: 0.78; }
-
-  /* Quiz UI */
-  .quote-hero {
-    background: #FFF;
-    border: 2.5px solid var(--ink);
-    border-radius: 20px;
-    padding: 18px 16px;
-    box-shadow: var(--shadow);
-    text-align: center;
-    position: relative;
-  }
-  .quote-mark {
-    font-size: 36px;
-    line-height: 0.8;
-    font-weight: 900;
-    color: var(--coral);
-    margin-bottom: 6px;
-  }
-  .quote-text {
-    font-size: clamp(19px, 5vw, 23px);
-    line-height: 1.4;
-    font-weight: 900;
-    color: var(--ink);
-  }
-
-  .quiz-opts {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 9px;
-  }
-
-  .opt-btn {
-    padding: 13px 10px;
-    border-radius: 16px;
-    border: 2.5px solid var(--ink);
-    background: #FFF;
-    color: var(--ink);
-    font-family: var(--font);
-    font-size: 15px;
-    font-weight: 900;
-    cursor: pointer;
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.1s ease, background 0.15s ease;
-  }
-  .opt-btn:hover:not(:disabled) { background: var(--paper-alt); }
-  .opt-btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: none; }
-  .opt-btn:disabled { cursor: default; opacity: 0.72; }
-  .opt-btn.is-correct { background: var(--mint); color: var(--ink); opacity: 1; }
-  .opt-btn.is-wrong   { background: #FECDD3; color: #9F1239; opacity: 1; text-decoration: line-through; }
-
-  .skip-link {
-    align-self: center;
-    background: none;
-    border: none;
-    color: var(--ink-soft);
-    font-family: var(--font);
-    font-size: 12px;
-    font-weight: 700;
-    text-decoration: underline;
-    cursor: pointer;
-    padding: 4px 10px;
-  }
-
-  .quiz-result {
-    display: none;
-    border-radius: 16px;
-    border: 2.5px solid var(--ink);
-    padding: 12px 13px;
-    background: #FFF;
-    box-shadow: var(--shadow-sm);
-    font-size: 13px;
-    line-height: 1.45;
-  }
-  .quiz-result.show { display: block; animation: popIn 0.28s ease both; }
-  .quiz-result.right { background: #DCFCE7; }
-  .quiz-result.wrong { background: #FFE4E6; }
-  .quiz-result.skip  { background: #FEF9C3; }
-
-  .next-inline {
-    margin-top: 8px;
-    width: 100%;
-    padding: 10px 14px;
-    border-radius: 12px;
-    border: 2px solid var(--ink);
-    background: var(--ink);
-    color: #FFF;
-    font-family: var(--font);
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-  }
-
-  /* Summary score items */
-  .score-ring {
-    width: 126px;
-    height: 126px;
-    margin: 2px auto;
-    border-radius: 50%;
-    background: var(--sun);
-    color: var(--ink);
-    border: 4px solid #FFF;
-    box-shadow: 0 10px 28px rgba(0,0,0,0.35);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }
-  .score-ring strong { font-size: 40px; line-height: 1; font-weight: 900; font-variant-numeric: tabular-nums; }
-  .score-ring span { font-size: 12px; font-weight: 800; margin-top: 2px; }
-
-  .review-list { display: flex; flex-direction: column; gap: 7px; }
-  .review-item {
-    border-radius: 14px;
-    padding: 9px 11px;
-    background: rgba(255,255,255,0.11);
-    border: 1.5px solid rgba(255,255,255,0.24);
-    font-size: 12px;
-    line-height: 1.38;
-  }
-  .review-item .rq { font-weight: 700; color: #FFF; }
-  .review-item .rm { font-size: 11px; opacity: 0.86; margin-top: 2px; }
-
-  /* CTA Button */
-  .cta-btn {
-    width: 100%;
-    padding: 13px 16px;
-    border-radius: 16px;
-    border: 2.5px solid var(--ink);
-    background: var(--sun);
-    color: var(--ink);
-    font-family: var(--font);
-    font-size: 14.5px;
-    font-weight: 900;
-    cursor: pointer;
-    box-shadow: var(--shadow);
-  }
-  .cta-btn.coral { background: var(--coral); color: #FFF; }
-
-  /* Bottom navigation bar */
-  .navbar {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 25;
-    padding: 8px 14px calc(env(safe-area-inset-bottom, 0px) + 10px);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    pointer-events: none;
-  }
-
-  .nav-btn {
-    pointer-events: auto;
-    height: 40px;
-    padding: 0 15px;
-    border-radius: 99px;
-    border: 2.2px solid var(--ink);
-    background: rgba(255,255,255,0.92);
-    color: var(--ink);
-    font-family: var(--font);
-    font-size: 13px;
-    font-weight: 900;
-    cursor: pointer;
-    box-shadow: var(--shadow-sm);
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .nav-btn:disabled { opacity: 0.35; cursor: default; box-shadow: none; }
-  .stage.is-dark .nav-btn {
-    background: rgba(255,255,255,0.16);
-    border-color: rgba(255,255,255,0.5);
-    color: #FFF;
-    box-shadow: none;
-  }
-
-  .nav-hint {
-    font-size: 11px;
-    font-weight: 700;
-    opacity: 0.66;
-    text-align: center;
-  }
-
-  /* Zoom Lightbox */
+<style>*{box-sizing:border-box;margin:0}
+:root{--font:"Sukhumvit Set","Noto Sans Thai",Tahoma,sans-serif;--sun:#e1ff37;--mint:#16ef94}
+body{background:#111;display:grid;place-items:center;height:100dvh;font:700 18px/1.32 var(--font);overflow:hidden}
+.stage{--bg:#5220ec;--fg:#fff7df;--ac:#d6ff29;--art:#fc60b8;position:relative;isolation:isolate;display:flex;flex-direction:column;width:min(100vw,480px);height:min(100dvh,960px);overflow:hidden;container-type:inline-size;background:var(--bg);color:var(--fg);transition:background .25s}
+.stage:is([data-page="2"],[data-page="8"],[data-page="14"],[data-page="19"]){--bg:#131313;--ac:#29f780;--art:#622afa}
+.stage:is([data-page="3"],[data-page="7"],[data-page="13"],[data-page="16"]){--bg:#ff8ec9;--fg:#180828;--art:#ff4c28;--ac:#3017bc}
+.stage:is([data-page="4"],[data-page="9"],[data-page="12"],[data-page="18"]){--bg:#dcff37;--fg:#100e11;--art:#18dc78;--ac:#4915dc}
+.stage:is([data-page="5"],[data-page="11"],[data-page="15"]){--bg:#153acb;--art:#09d5eb;--ac:#fff559}
+.stage:is([data-page="6"],[data-page="10"],[data-page="17"]){--bg:#ff582f;--fg:#190b14;--art:#ffa5d4;--ac:#22116c}
+.stage:before,.stage:after,.portrait:before{content:"";position:absolute;width:94cqw;aspect-ratio:1;right:-49cqw;top:6%;z-index:-1;background:repeating-conic-gradient(var(--art) 0 8deg,transparent 8deg 16deg);border-radius:50%;animation:spin 48s linear infinite}
+.stage:after{top:auto;bottom:-38cqw;left:-51cqw;background:repeating-radial-gradient(ellipse,var(--art) 0 3cqw,transparent 3.2cqw 6cqw);border-radius:40%;transform:skew(32deg);animation:none}
+.stage:not([data-page="1"],[data-page="14"])::before{right:-65cqw;top:-14%;opacity:.55}
+.stage:not([data-page="1"])::after{bottom:-56cqw;opacity:.45}
+@keyframes spin{to{rotate:360deg}}
+.topbar{padding:max(12px,env(safe-area-inset-top)) 5cqw 0}
+.progress,.meta-row,.navbar,.p-head,.switcher,.month-chart{display:flex;align-items:center;justify-content:space-between;gap:3px}
+.seg{height:4px;background:currentColor;flex:1;opacity:.23}.seg.done,.seg.current{opacity:1}.seg.current{background:var(--ac)}
+.meta-row{margin-top:11px;font-size:15px}.brand-pill{font-weight:900}.brand-dot:before{content:"✳";color:var(--ac);font-size:23px;vertical-align:middle}
+.navbar{padding:5px 5cqw max(10px,env(safe-area-inset-bottom));font-size:13px}
+button,a{cursor:pointer;color:inherit;font:inherit}
+button{border:none;background:var(--fg);color:var(--bg);font-weight:900;padding:12px 24px;border-radius:100px;font-size:5cqw}
+button:active{scale:.96}.nav-btn,.skip-link{background:none;color:inherit;padding:9px 3px;font-size:16px}.nav-btn:disabled{opacity:.25}
+.slides{flex:1;position:relative;min-height:0}
+.slide{display:none;position:absolute;inset:0;overflow:auto;scrollbar-width:none;flex-direction:column;text-align:center;padding:14px 5.5cqw;gap:clamp(10px,1.8dvh,21px);font-size:5cqw}
+.slide.active{display:flex}.slide>*{flex:none}.slide>:first-child{margin-top:auto}.slide>:last-child{margin-bottom:auto}
+h1,h2,big,.quote-text,.name,.score-ring strong{font-weight:900;font-size:10.4cqw;line-height:1.15;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:16.4cqw;line-height:1.04;transform:rotate(-4deg);z-index:2;text-align:left;padding-left:3cqw;text-shadow:0 5px #21059b}
+h1 span,big,.t-chat>strong,.t-night>strong,.score-ring strong{color:var(--ac)}
+big,.score-ring strong{font-size:26cqw;line-height:1}
+small,.tag,.sender,.p-sub,.rm{font-size:4cqw;font-weight:800}
+.photo-box{position:relative;overflow:hidden;height:min(34dvh,72cqw);background:#181818;border-radius:5cqw;cursor:zoom-in}
+.photo-box img{display:block;width:100%;height:100%;object-fit:cover}
+.photo-box img.is-hidden,.photo-fallback,.reveal-panel,.quiz-result,.quote-mark{display:none}
+.photo-fallback.show{display:grid;height:100%;align-content:center;color:white;font-size:15px}
+.tall.photo-box{height:min(42dvh,92cqw);border-radius:48% 48% 4% 4%;transform:rotate(3deg);margin:0 3cqw}
+.tape,.name{background:var(--ac);color:var(--bg);transform:rotate(-4deg);padding:8px 2px;margin:-7cqw -8cqw 4cqw;font-weight:900}
+.switcher{flex-wrap:wrap;margin-top:8px;justify-content:center}
+.sw-btn{font-size:3.45cqw;background:none;color:inherit;border:1px solid currentColor;padding:7px 1.7cqw}
+.sw-btn.active,.is-correct{background:var(--ac);color:var(--bg);border-color:transparent}
+.chat-stack,.person-bars,.review-list{display:grid;gap:10px;text-align:left}
+.bubble-row{display:grid;justify-items:start;gap:2px}
+.right{justify-items:end}.sender{padding-inline:8px}
+.bubble{background:#fff8e9;color:#121213;padding:8px 15px;border-radius:3px 21px 21px;max-width:96%;font-weight:800;text-wrap:pretty}
+.right .bubble{background:#17141a;color:white;border-radius:21px 3px 21px 21px}
+.portrait{position:relative;isolation:isolate;width:min(48cqw,24dvh);align-self:center;margin-block:5cqw 0}
+.portrait:before{inset:-16%;width:132%;background:repeating-conic-gradient(var(--ac) 0 10deg,transparent 10deg 20deg)}
+.compact.photo-box{height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 5px var(--ac)}
+.compact img{position:absolute;width:var(--w);height:auto;max-width:none;left:50%;top:50%;transform:translate(var(--x),var(--y))}
+.name{align-self:center;margin:-7cqw 0 0;padding:3px 22px;font-size:8cqw}
+.reveal-panel.open,.quiz-result.show{display:block;animation:pop .32s ease-out}
+.reveal-panel .bubble{background:var(--ac);color:var(--bg);font-size:5.6cqw}
+.active h2,.active .bubble-row,.active .quote-text,.active big,.active .photo-wrap{animation:pop .4s cubic-bezier(.18,.83,.38,1.2) both}
+.active .bubble-row:nth-child(2){animation-delay:.1s}.active .bubble-row:nth-child(3){animation-delay:.2s}
+@keyframes pop{from{opacity:0;scale:.82;translate:0 12px}}
+.month-chart{align-items:end;font-size:3cqw;margin:4cqw 0}.m-col{flex:1}.m-bar,.p-fill{background:var(--ac)!important;border-radius:10px;height:100%}.m-bar{margin:4px auto;width:78%}.m-col:nth-child(4) .m-bar{background:#fe91ca!important}
+.p-track{height:10px;background:#0002;border-radius:9px;margin:4px 0}
+.t-cover:not(:first-child) h2{font-size:18cqw;color:var(--ac)}
+.quote-text{font-size:9cqw;transform:rotate(-3deg);background:var(--ac);color:var(--bg);padding:6cqw 3cqw;margin:5cqw 0}
+.quote-text:before{content:"“"}.quote-text:after{content:"”"}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opt-btn{padding-inline:0}.is-wrong{text-decoration:line-through;opacity:.65}
+.quiz-result,.review-list{font-size:4.45cqw}.next-inline{margin-top:12px}.review-item{border-top:1px solid;padding-top:6px}.rm{color:var(--ac)}
+.score-ring{display:grid}
+@media(max-height:740px){.slide{gap:9px;font-size:4.7cqw}.photo-box:not(.compact,.tall){height:29dvh}.chat-stack{gap:5px}.bubble{padding:6px 12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.stage{width:min(100vw,480px,max(360px,60dvh))}
+.slide:has([data-album-group]) h2{font-size:9.2cqw}
+.slide:has([data-album-group]){gap:10px}
+.slide:has([data-album-group]) .photo-box{height:min(31dvh,68cqw)}
+.slide:has([data-album-group]) .chat-stack{gap:6px}
+.slide:has(.open) .portrait{width:min(36cqw,18dvh)}
+.slide:has(.open){gap:9px}
+.slide:has(.show.quiz-result) .quote-text{font-size:7.6cqw;margin:0;padding:4cqw}
+.t-quiz:has(.show) .title{display:none}
+.t-quiz .skip-link{margin-bottom:auto}
+.portrait .photo-fallback.show{height:100%;position:absolute;inset:0}
+.t-m-ging .reveal-panel .bubble{font-size:4.9cqw}
+.stage[data-page="1"] .topbar,.navbar{z-index:2}
+.tape{white-space:nowrap}
+@media(max-width:359px){.nav-hint{font-size:11px}.nav-btn{font-size:14px}}
   .zoom-modal {
     position: fixed;
     inset: 0;
@@ -903,12 +200,7 @@
   <section class="slides" id="slidesWrap">
 
     <!-- 01: Opening -->
-    <article class="slide t-cover active" data-theme="light">
-      <span class="tag coral">เปิดสมุดภาพส่งท้ายปี · 2026</span>
-      <h1 class="hero-title">ปี 2026 กลุ่มดินดินเราทำอะไรสนุกๆกันมาบ้าง</h1>
-      <p class="lead">รวบรวมความฮา ความอบอุ่น รูปถ่าย และแชตที่ทำให้พวกเราหัวเราะกันตลอด ก.พ. – ธ.ค. 2026 เปิดดูพร้อมกันเลยนะ</p>
-
-      <div class="photo-wrap">
+    <article class="slide t-cover active" data-theme="light"><h1>ดินดินกัน<br>ที่ไหนคับ<span>?</span></h1><div class="photo-wrap">
         <div class="photo-box tall" data-photo-slot="cover">
           <img
             data-id="P0791"
@@ -916,143 +208,43 @@
             alt="ภาพหมู่เพื่อนสี่คนยืนถ่ายรูปกลางแจ้งกับฉากตึกสูง"
             referrerpolicy="no-referrer">
           <div class="photo-fallback">
-            <span>ยังโหลดภาพไม่สำเร็จ ลองกดเปิดรูปต้นฉบับดูได้เลย</span>
+            <span>โหลดรูปไม่ได้</span>
             <a class="btn-orig" href="#" target="_blank" rel="noopener noreferrer">เปิดรูปต้นฉบับ ↗</a>
           </div>
         </div>
-        <div class="member-legend" aria-label="ลำดับสมาชิกจากซ้ายไปขวาในภาพนี้เท่านั้น">
-          <div class="m-pill"><span>คนที่ 1</span><strong>Sthira</strong></div>
-          <div class="m-pill"><span>คนที่ 2</span><strong>sutasinee</strong></div>
-          <div class="m-pill"><span>คนที่ 3</span><strong>Magic</strong></div>
-          <div class="m-pill"><span>คนที่ 4</span><strong>ging</strong></div>
-        </div>
-        <div class="photo-foot">
-          <span>ภาพหมู่สมาชิกจากซ้ายไปขวา (ใช้เฉพาะรูปนี้)</span>
-          <a class="btn-orig" data-orig-link href="https://drive.google.com/file/d/1CGGaD5_qolBx4Bn_lCyaTrFpwhxFZk6P/view" target="_blank" rel="noopener noreferrer">เปิดรูปต้นฉบับ ↗</a>
-        </div>
-      </div>
-
-      <button class="cta-btn coral interactive" data-jump="1" type="button">เริ่มเปิดอ่านปี 2026 กันเลย →</button>
-    </article>
+        </div><div class="tape">Sthira ✳ sutasinee ✳ Magic ✳ ging</div><button class="cta-btn" data-jump="1">เปิดกรุ๊ป →</button></article>
 
     <!-- 02: Group Stats -->
-    <article class="slide t-night" data-theme="dark">
-      <span class="tag mint">ตัวเลขที่ทำให้รู้ว่าเราคุยกันเก่งแค่ไหน</span>
-      <h2 class="title">20 ก.พ. – 31 ธ.ค. 2026 ของพวกเรา</h2>
-
-      <div class="kpi-grid">
-        <div class="kpi">
-          <div class="num">2,585</div>
-          <div class="lbl">รายการในแชต LINE ภายใต้ชื่อสมาชิก (รวมสื่อ สติกเกอร์ และการแจ้งเตือน ไม่รวมบอต)</div>
-        </div>
-        <div class="kpi mint">
-          <div class="num">195</div>
-          <div class="lbl">วันที่มีรายการไม่ซ้ำในรอบปีนี้</div>
-        </div>
-        <div class="kpi coral">
-          <div class="num">512</div>
-          <div class="lbl">รายการแจ้งส่งรูปในแชต (แยกคนละยอดกับคลังอัลบั้ม)</div>
-        </div>
-        <div class="kpi sky">
-          <div class="num">80</div>
-          <div class="lbl">รายการแจ้งส่งคลิปในแชต (แยกคนละยอดกับคลังอัลบั้ม)</div>
-        </div>
-      </div>
-
-      <div class="card soft-dark">
-        <div class="row-note" style="margin-bottom:4px;">จังหวะแชตรายเดือน (ก.พ. – ธ.ค. 2026 · รายการ)</div>
-        <div class="month-chart" id="monthChart" aria-label="กราฟจำนวนรายการแชต LINE รายเดือนตั้งแต่กุมภาพันธ์ถึงธันวาคม"></div>
-        <p class="tiny" style="margin:6px 0 0;">
-          • เดือนที่คึกคักสุด: <strong>พ.ค. (439 รายการ)</strong> รองลงมา <strong>ส.ค. (393 รายการ)</strong><br>
-          • เดือนที่มาถี่สุด: <strong>พ.ย. (26 วัน)</strong> · วันแชตแตก: <strong>23 และ 24 พ.ค. (วันละ 71 รายการ)</strong><br>
-          • คลังภาพรวม 5 อัลบั้มมี <strong>845 ภาพนิ่ง + 9 คลิป</strong> (ไม่นำมาบวกรวมกับยอดในแชต)
-        </p>
-      </div>
-    </article>
+    <article class="slide t-night" data-theme="dark"><small>20 ก.พ. – 31 ธ.ค. 2026</small><h2>กรุ๊ปนี้มีวันพัก?</h2><big>2,585</big><p>รายการใน LINE ตลอด 195 วัน</p><strong>512 รูป　✳　80 คลิป</strong><div class="month-chart" id="monthChart"></div><p>พ.ค. แชตแตก 439 รายการ<br>แค่วันที่ 23–24 ก็ล่อไป 142 แล้ว</p><small>รวมสื่อ สติกเกอร์ และแจ้งเตือนจากสมาชิก</small></article>
 
     <!-- 03: Member Activity & Peak Hour -->
-    <article class="slide t-night" data-theme="dark">
-      <span class="tag">เจาะอินไซท์ชาวดินดิน</span>
-      <h2 class="title">แก๊งดึกคึกคัก: 4 ทุ่มคือเวลาทอง!</h2>
-
-      <div class="card soft-dark" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-        <div>
-          <div style="font-size:32px;font-weight:900;color:var(--sun);line-height:1;">22:00–22:59 น.</div>
-          <div class="tiny" style="margin-top:4px;">ชั่วโมงที่แชตเด้งสูงสุดของวัน (<strong>324 รายการ</strong>) · ช่วงดึก 22:00–01:59 น. รวมกันถึง <strong>762 รายการ</strong></div>
-        </div>
-        <div style="font-size:34px;" aria-hidden="true">🌙</div>
-      </div>
-
-      <div class="card soft-dark">
-        <div class="row-note" style="margin-bottom:8px;">รายการภายใต้ชื่อสมาชิกแต่ละคน (รวมสื่อ สติกเกอร์ และการแจ้งเตือน)</div>
-        <div class="person-bars">
+    <article class="slide t-night" data-theme="dark"><small>เวลาทองของแก๊ง</small><big>22:00</big><h2>สี่ทุ่มปุ๊บ ตื่น!</h2><p>324 รายการในช่วงสี่ทุ่ม</p><div class="person-bars">
           <div class="p-row">
             <div class="p-head"><span>Magic</span><span>817 รายการ</span></div>
             <div class="p-track"><div class="p-fill" style="width:100%;background:var(--sun);"></div></div>
-            <div class="p-sub">163 วันที่มีรายการ · แจ้งรูป 140 · แจ้งคลิป 10</div>
+            <div class="p-sub">163 วัน · 140 รูป · 10 คลิป</div>
           </div>
           <div class="p-row">
             <div class="p-head"><span>sutasinee</span><span>638 รายการ</span></div>
             <div class="p-track"><div class="p-fill" style="width:78%;background:var(--mint);"></div></div>
-            <div class="p-sub">140 วันที่มีรายการ · แจ้งรูป 110 · แจ้งคลิป 8</div>
+            <div class="p-sub">140 วัน · 110 รูป · 8 คลิป</div>
           </div>
           <div class="p-row">
             <div class="p-head"><span>Sthira</span><span>636 รายการ</span></div>
             <div class="p-track"><div class="p-fill" style="width:77.8%;background:#8B9EFF;"></div></div>
-            <div class="p-sub">142 วันที่มีรายการ · แจ้งรูป 143 · แจ้งคลิป 12</div>
+            <div class="p-sub">142 วัน · 143 รูป · 12 คลิป</div>
           </div>
           <div class="p-row">
             <div class="p-head"><span>ging</span><span>494 รายการ</span></div>
             <div class="p-track"><div class="p-fill" style="width:60.5%;background:#FF85B3;"></div></div>
-            <div class="p-sub">98 วันที่มีรายการ · แจ้งรูป 119 · แจ้งคลิป <strong>50</strong> (สายเก็บคลิปตัวจริง!)</div>
-          </div>
-        </div>
-      </div>
-
-      <p class="tiny" style="text-align:center;">เม.ย. เป็นเดือนที่เงียบสุดในบันทึกแชต (49 รายการ / 13 วัน) — ไม่ได้แปลว่าไม่มีเรื่องสนุกนะ แค่ไม่ได้พิมพ์ลงกรุ๊ปเฉย ๆ</p>
-    </article>
+            <div class="p-sub">98 วัน · 119 รูป · <strong>50</strong> คลิป</div>
+          </div></div><strong>ging คนเดียวส่งไป 50 จาก 80 คลิป</strong></article>
 
     <!-- 04: Chat-only moments (no album!) -->
-    <article class="slide t-chat" data-theme="light">
-      <span class="tag mint">เรื่องจริงในแชตที่ไม่มีอัลบั้มรูป</span>
-      <h2 class="title">บางความสนุก จบอยู่ในแชตก็ฮาแล้ว</h2>
-      <p class="lead">มีตั้งหลายวันที่พวกเราไม่ได้เปิดอัลบั้ม แต่ความจำยังคงชัดเป๊ะ</p>
-
-      <div class="card">
-        <div class="row-note" style="color:var(--coral);margin-bottom:6px;">5 มี.ค. 2026 · มื้อดึกสุดคลาสสิก</div>
-        <div class="chat-stack">
-          <div class="bubble-row"><span class="sender">Magic</span><div class="bubble">ดินดินกันที่ไหนคับ</div></div>
-          <div class="bubble-row right"><span class="sender">Sthira</span><div class="bubble">ส้มตำเซเว่น</div></div>
-          <div class="bubble-row"><span class="sender">Magic</span><div class="bubble">สาขาไหน</div></div>
-          <div class="bubble-row right"><span class="sender">Sthira</span><div class="bubble">มีอันเดียวอะ ที่มีส้มตำ</div></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="row-note" style="color:var(--sky);margin-bottom:6px;">10 พ.ค. 2026 · วาระแห่งชาติ: เช็กแอปฝนก่อนวิ่ง</div>
-        <div class="chat-stack">
-          <div class="bubble-row"><span class="sender">Magic</span><div class="bubble blue">แต่ apple บอกว่าแค่10%</div></div>
-          <div class="bubble-row right"><span class="sender">sutasinee</span><div class="bubble">มีแอป windy อาจจะตก</div></div>
-          <div class="bubble-row"><span class="sender">Sthira</span><div class="bubble sun">อีกแอปดูไม่ตก</div></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="row-note" style="color:var(--berry);margin-bottom:5px;">23–24 พ.ค. 2026 · วันปีนผา &amp; รีวิวเช้าวันถัดมา</div>
-        <div class="chat-stack">
-          <div class="bubble-row"><span class="sender">ging</span><div class="bubble pink">ปวดแขนกันมั้ยทุกคน ตื่นมาคือยกมือยกแขนโคตรจะปวด🤣</div></div>
-        </div>
-        <div class="tiny" style="margin-top:5px;">สองวันนี้คุยกันแน่นสุดของปี — วันละ 71 รายการติดกัน!</div>
-      </div>
-    </article>
+    <article class="slide t-chat" data-theme="light"><small>5 มี.ค. • ภารกิจมื้อดึก</small><h2>ส้มตำเซเว่น<br>สาขาไหน?</h2><div class="chat-stack"><div class="bubble-row"><span class="sender">Magic</span><div class="bubble">ดินดินกันที่ไหนคับ</div></div><div class="bubble-row right"><span class="sender">Sthira</span><div class="bubble">ส้มตำเซเว่น</div></div><div class="bubble-row"><span class="sender">Magic</span><div class="bubble">สาขาไหน</div></div><div class="bubble-row right"><span class="sender">Sthira</span><div class="bubble">มีอันเดียวอะ ที่มีส้มตำ</div></div></div><strong>พิกัดชัดมาก ขอบคุณค่ะ</strong></article>
 
     <!-- 05: Album 1 Swimming -->
-    <article class="slide t-pool" data-theme="light">
-      <span class="tag sky">อัลบั้ม · 20 มิ.ย. 2026 · 60 ภาพนิ่ง</span>
-      <h2 class="title">ว่ายน้ำคอนโด Magic</h2>
-      <p class="lead">เริ่มด้วยคำถามเรื่องฟ้าฝนอีกตามเคย แล้วจบลงด้วยการแช่สระรับลมเย็นและมื้ออร่อย</p>
-
-      <div class="photo-wrap" data-album-group="pool">
+    <article class="slide t-pool" data-theme="light"><small>สระบ้าน Magic • 20 มิ.ย.</small><h2>ฝนตกแอปเดียว</h2><div class="photo-wrap" data-album-group="pool">
         <div class="photo-box">
           <img
             data-id="P0026"
@@ -1060,7 +252,7 @@
             alt="พวกเราสี่คนถ่ายรูปหมู่ในสระว่ายน้ำ"
             referrerpolicy="no-referrer">
           <div class="photo-fallback">
-            <span>ยังโหลดภาพไม่สำเร็จ ลองกดเปิดรูปต้นฉบับดูได้เลย</span>
+            <span>โหลดรูปไม่ได้</span>
             <a class="btn-orig" href="#" target="_blank" rel="noopener noreferrer">เปิดรูปต้นฉบับ ↗</a>
           </div>
         </div>
@@ -1070,26 +262,10 @@
           <button class="sw-btn" type="button" data-swap-id="P0045" data-swap-url="https://lh3.googleusercontent.com/d/1AqKiegat44hVnGd5yoqduxPz8JW93vA2=w1280" data-swap-alt="สระว่ายน้ำยามฟ้าสีน้ำเงินกับวิวเมืองด้านหลัง" data-swap-cap="สระยามฟ้าสีน้ำเงิน มีวิวเมืองด้านหลัง">สระฟ้าคราม</button>
           <button class="sw-btn" type="button" data-swap-id="P0057" data-swap-url="https://lh3.googleusercontent.com/d/1yub5jRzxfBdjaU3aiWEstJFNIx95bQ4t=w1280" data-swap-alt="มื้ออาหารกับข้าวหลายจานและข้าวสวย" data-swap-cap="กับข้าวหลายจานและข้าวสวย">มื้อหลังว่าย</button>
         </div>
-        <div class="photo-foot">
-          <span data-cap>กลุ่มเพื่อนในสระ มีคนชูสองนิ้ว</span>
-          <a class="btn-orig" data-orig-link href="https://drive.google.com/file/d/1PlTcoo9mYS5BOQ2obFsAFl7QuINXPbfP/view" target="_blank" rel="noopener noreferrer">เปิดรูปต้นฉบับ ↗</a>
-        </div>
-      </div>
-
-      <div class="chat-stack">
-        <div class="bubble-row"><span class="sender">Magic · 20 มิ.ย.</span><div class="bubble">ฝนน่าจะไม่มานะ เช็คสองแอปตกแค่แอปเดว</div></div>
-        <div class="bubble-row right"><span class="sender">Sthira</span><div class="bubble blue">คนละแอปโบร</div></div>
-        <div class="bubble-row"><span class="sender">sutasinee · ค่ำวันเดียวกัน</span><div class="bubble sun">วันนี้สนุกจัง อิ</div></div>
-      </div>
-    </article>
+        </div><div class="chat-stack"><div class="bubble-row"><span class="sender">Magic</span><div class="bubble">ฝนน่าจะไม่มานะ เช็คสองแอปตกแค่แอปเดว</div></div><div class="bubble-row right"><span class="sender">Sthira</span><div class="bubble blue">คนละแอปโบร</div></div></div></article>
 
     <!-- 06: Album 2 Bang Kachao -->
-    <article class="slide t-green" data-theme="light">
-      <span class="tag green">อัลบั้มใหญ่สุดของปี · 22–23 ส.ค. · 321 ภาพนิ่ง</span>
-      <h2 class="title">บางกระเจ้า</h2>
-      <p class="lead">รูปเยอะที่สุดของปีนี้ ทั้งลมแม่น้ำ กระจกโค้ง ไพ่ ขนม และเสียงหัวเราะข้ามคืน</p>
-
-      <div class="photo-wrap" data-album-group="green">
+    <article class="slide t-green" data-theme="light"><small>บางกระเจ้า • 22–23 ส.ค. • 321 รูป</small><h2>นัดสิบครึ่ง<br>ข้าวหมดสิบโมง</h2><div class="photo-wrap" data-album-group="green">
         <div class="photo-box">
           <img
             data-id="P0116"
@@ -1097,7 +273,7 @@
             alt="เซลฟีพวกเราสี่คนริมแม่น้ำ"
             referrerpolicy="no-referrer">
           <div class="photo-fallback">
-            <span>ยังโหลดภาพไม่สำเร็จ ลองกดเปิดรูปต้นฉบับดูได้เลย</span>
+            <span>โหลดรูปไม่ได้</span>
             <a class="btn-orig" href="#" target="_blank" rel="noopener noreferrer">เปิดรูปต้นฉบับ ↗</a>
           </div>
         </div>
@@ -1107,27 +283,10 @@
           <button class="sw-btn" type="button" data-swap-id="P0135" data-swap-url="https://lh3.googleusercontent.com/d/1uOfdHyeTboVaBdXltWZNAQv1-Ttqf2xh=w1280" data-swap-alt="ภาพสะท้อนบิดโค้งในกระจกขอบแดง" data-swap-cap="ภาพสะท้อนบิดโค้งในกระจกขอบแดง">กระจกขอบแดง</button>
           <button class="sw-btn" type="button" data-swap-id="P0371" data-swap-url="https://lh3.googleusercontent.com/d/13S9fjfQbjbvLwXlGlgdFVEa5KCe3bbnc=w1280" data-swap-alt="เซลฟีบนสนามหญ้าหน้าอาคาร" data-swap-cap="เซลฟีบนสนามหญ้าหน้าอาคาร">สนามหญ้า</button>
         </div>
-        <div class="photo-foot">
-          <span data-cap>เซลฟีสี่คนริมแม่น้ำ</span>
-          <a class="btn-orig" data-orig-link href="https://drive.google.com/file/d/11QOoMvlNh4hyhdT3sNS2NLB3hUW5uBcN/view" target="_blank" rel="noopener noreferrer">เปิดรูปต้นฉบับ ↗</a>
-        </div>
-      </div>
-
-      <div class="chat-stack">
-        <div class="bubble-row"><span class="sender">Sthira · เช้า 23 ส.ค.</span><div class="bubble">@All เจอ 10:30 กินเข้าเช้ากันน</div></div>
-        <div class="bubble-row right"><span class="sender">sutasinee</span><div class="bubble">ถ้าที่เราพักมันมีถึง10โมงปะ</div></div>
-        <div class="bubble-row"><span class="sender">Sthira</span><div class="bubble sun">อ่าว โทดที งั้น 9:30</div></div>
-      </div>
-      <div class="tiny" style="text-align:center;">sutasinee ปิดท้ายรีวิวหลังทริป: “รูปตรงกระจกวงกลมก่อนกลับน่ารักมาก”</div>
-    </article>
+        </div><div class="chat-stack"><div class="bubble-row"><span class="sender">Sthira</span><div class="bubble">@All เจอ 10:30 กินเข้าเช้ากันน</div></div><div class="bubble-row right"><span class="sender">sutasinee</span><div class="bubble">ถ้าที่เราพักมันมีถึง10โมงปะ</div></div><div class="bubble-row"><span class="sender">Sthira</span><div class="bubble sun">อ่าว โทดที งั้น 9:30</div></div></div></article>
 
     <!-- 07: Album 3 River City -->
-    <article class="slide t-gallery" data-theme="light">
-      <span class="tag coral">อัลบั้ม · 29 ส.ค. 2026 · 217 ภาพนิ่ง</span>
-      <h2 class="title">River City เดินเสพศิลป์</h2>
-      <p class="lead">วันเสาร์ที่ครบทั้งแสงสี วงรีส้ม เงาสะท้อนหน้าลิฟต์ และเค้กช็อกโกแลต</p>
-
-      <div class="photo-wrap" data-album-group="gallery">
+    <article class="slide t-gallery" data-theme="light"><small>River City • 29 ส.ค.</small><h2>เดินเสพศิลป์<br>ฟีลอยากกลับบ้าน</h2><div class="photo-wrap" data-album-group="gallery">
         <div class="photo-box">
           <img
             data-id="P0542"
@@ -1135,7 +294,7 @@
             alt="พวกเราสี่คนในภาพสะท้อนหน้าลิฟต์"
             referrerpolicy="no-referrer">
           <div class="photo-fallback">
-            <span>ยังโหลดภาพไม่สำเร็จ ลองกดเปิดรูปต้นฉบับดูได้เลย</span>
+            <span>โหลดรูปไม่ได้</span>
             <a class="btn-orig" href="#" target="_blank" rel="noopener noreferrer">เปิดรูปต้นฉบับ ↗</a>
           </div>
         </div>
@@ -1145,26 +304,10 @@
           <button class="sw-btn" type="button" data-swap-id="P0472" data-swap-url="https://lh3.googleusercontent.com/d/1XRPkbq-OZCVqmGaIBuXq-6ASKKynPt3C=w1280" data-swap-alt="แสงตัวหนังสือฉายทับใบหน้าและเสื้อ" data-swap-cap="แสงตัวหนังสือฉายทับใบหน้าและเสื้อ">แสงฉาย</button>
           <button class="sw-btn" type="button" data-swap-id="P0549" data-swap-url="https://lh3.googleusercontent.com/d/1xIA_WhBPcHviE3aHEs1IOoq1jIqRYkkK=w1280" data-swap-alt="เค้กช็อกโกแลตกับสตรอว์เบอร์รี" data-swap-cap="เค้กช็อกโกแลตกับสตรอว์เบอร์รี">พักกินเค้ก</button>
         </div>
-        <div class="photo-foot">
-          <span data-cap>สี่คนในภาพสะท้อนหน้าลิฟต์</span>
-          <a class="btn-orig" data-orig-link href="https://drive.google.com/file/d/1tpHTbfuwJEwwVzNr2FoViuzvjeFWy416/view" target="_blank" rel="noopener noreferrer">เปิดรูปต้นฉบับ ↗</a>
-        </div>
-      </div>
-
-      <div class="chat-stack">
-        <div class="bubble-row"><span class="sender">sutasinee · 29 ส.ค.</span><div class="bubble">คอนเซปต์ เหงา อยากกลับบ้าน</div></div>
-        <div class="bubble-row right"><span class="sender">ging</span><div class="bubble pink">รู้เท้าไม่รู้หน้า</div></div>
-        <div class="bubble-row"><span class="sender">Sthira · หลังอัปโหลดรูป</span><div class="bubble sun">ได้กลับมาสนิทกับศิลปะก็ดี วันนี้ครบรูปรสเสียง🙏👍</div></div>
-      </div>
-    </article>
+        </div><div class="chat-stack"><div class="bubble-row"><span class="sender">sutasinee</span><div class="bubble">คอนเซปต์ เหงา อยากกลับบ้าน</div></div><div class="bubble-row right"><span class="sender">ging</span><div class="bubble pink">รู้เท้าไม่รู้หน้า</div></div></div></article>
 
     <!-- 08: Album 4 City Bike Tour -->
-    <article class="slide t-bike" data-theme="dark">
-      <span class="tag green">อัลบั้ม · 28–29 พ.ย. · 105 ภาพ + 9 คลิป</span>
-      <h2 class="title">ปั่นจักรยานรอบกรุงยามค่ำ</h2>
-      <p class="lead">สองวันที่แชตคึกสุดในอัลบั้มนี้ (112 รายการ) มีทั้งเปลี่ยนแผนคอลกลุ่ม เสาชิงช้า และแมวดำใต้ธงไทย</p>
-
-      <div class="photo-wrap" data-album-group="bike">
+    <article class="slide t-bike" data-theme="dark"><small>พระนคร • 28–29 พ.ย.</small><h2>ปั่นรอบกรุง<br>เกือบเริ่มที่อ่อนนุช</h2><div class="photo-wrap" data-album-group="bike">
         <div class="photo-box">
           <img
             data-id="P0674"
@@ -1172,7 +315,7 @@
             alt="เซลฟีหมู่เห็นเสาชิงช้าด้านหลังตอนกลางคืน"
             referrerpolicy="no-referrer">
           <div class="photo-fallback">
-            <span>ยังโหลดภาพไม่สำเร็จ ลองกดเปิดรูปต้นฉบับดูได้เลย</span>
+            <span>โหลดรูปไม่ได้</span>
             <a class="btn-orig" href="#" target="_blank" rel="noopener noreferrer">เปิดรูปต้นฉบับ ↗</a>
           </div>
         </div>
@@ -1182,26 +325,10 @@
           <button class="sw-btn" type="button" data-swap-id="P0634" data-swap-url="https://lh3.googleusercontent.com/d/1t4lzTyaGAzSEO3ZZu8zdhpx04T3x2mXz=w1280" data-swap-alt="แมวดำบนกำแพงใต้ธงไทย" data-swap-cap="แมวดำบนกำแพงใต้ธงไทย">น้องแมวดำ</button>
           <button class="sw-btn" type="button" data-swap-id="P0686" data-swap-url="https://lh3.googleusercontent.com/d/1hSyus9ug5L-9Qi-2dgeZ8l9X8ITbK44p=w1280" data-swap-alt="เซลฟีสี่คนกับอาคารยอดแหลมเปิดไฟ" data-swap-cap="เซลฟีสี่คนกับอาคารยอดแหลมเปิดไฟ">ยอดแหลมไฟ</button>
         </div>
-        <div class="photo-foot">
-          <span data-cap>เซลฟีหมู่เห็นเสาชิงช้าด้านหลัง</span>
-          <a class="btn-orig" data-orig-link href="https://drive.google.com/file/d/1Aj2BBYd6vJdPfaXbVMCKfZZdNAs23Ozn/view" target="_blank" rel="noopener noreferrer">เปิดรูปต้นฉบับ ↗</a>
-        </div>
-      </div>
-
-      <div class="chat-stack">
-        <div class="bubble-row"><span class="sender">Magic · 28 พ.ย.</span><div class="bubble">ปั่นจากอ่อนนุชไปเลยดีมั้ย</div></div>
-        <div class="bubble-row right"><span class="sender">sutasinee</span><div class="bubble">ใจเยน · เก็บขาไว้ก่อน</div></div>
-        <div class="bubble-row"><span class="sender">ging · 01:17 น. (29 พ.ย.)</span><div class="bubble sun">ขอบคุณทุกคนที่มาร่วมปั่นกินลมชมพระนครในค่ำคืนนี้ ม่วนจอยมากๆ ไว้ไปเที่ยวพระนครกันอีกกก</div></div>
-      </div>
-    </article>
+        </div><div class="chat-stack"><div class="bubble-row"><span class="sender">Magic</span><div class="bubble">ปั่นจากอ่อนนุชไปเลยดีมั้ย</div></div><div class="bubble-row right"><span class="sender">sutasinee</span><div class="bubble">ใจเยน · เก็บขาไว้ก่อน</div></div></div></article>
 
     <!-- 09: Album 5 Christmas -->
-    <article class="slide t-xmas" data-theme="light">
-      <span class="tag berry">อัลบั้มส่งท้ายปี · 25–26 ธ.ค. · 142 ภาพนิ่ง</span>
-      <h2 class="title">งานคริสต์มาส &amp; ลมริมน้ำ</h2>
-      <p class="lead">มีทั้งภาพหมู่กลางคืนหมวกแดง วิวแม่น้ำจากที่สูง และผนังม้าสีส้มที่ยังตามไปแซวในแชตต่ออีกวัน</p>
-
-      <div class="photo-wrap" data-album-group="xmas">
+    <article class="slide t-xmas" data-theme="light"><small>ริมน้ำ • 25–26 ธ.ค.</small><h2>คริสต์มาสปีนี้<br>แดงยันฝุ่น</h2><div class="photo-wrap" data-album-group="xmas">
         <div class="photo-box">
           <img
             data-id="P0716"
@@ -1209,7 +336,7 @@
             alt="กลุ่มเพื่อนถ่ายรูปกลางคืนมีคนใส่หมวกสีแดง"
             referrerpolicy="no-referrer">
           <div class="photo-fallback">
-            <span>ยังโหลดภาพไม่สำเร็จ ลองกดเปิดรูปต้นฉบับดูได้เลย</span>
+            <span>โหลดรูปไม่ได้</span>
             <a class="btn-orig" href="#" target="_blank" rel="noopener noreferrer">เปิดรูปต้นฉบับ ↗</a>
           </div>
         </div>
@@ -1218,233 +345,109 @@
           <button class="sw-btn" type="button" data-swap-id="P0744" data-swap-url="https://lh3.googleusercontent.com/d/1HXaaijG4ATeVRxWjaCgHBZB5kGQG7SPF=w1280" data-swap-alt="นั่งชมวิวเมืองและแม่น้ำจากที่สูง" data-swap-cap="นั่งชมวิวเมืองและแม่น้ำจากที่สูง">วิวริมแม่น้ำ</button>
           <button class="sw-btn" type="button" data-swap-id="P0749" data-swap-url="https://lh3.googleusercontent.com/d/1vqHJPaeOZtVXHf3tFWj5LirgixxHnDiD=w1280" data-swap-alt="ยืนข้างภาพม้าบนผนังสีส้ม" data-swap-cap="ยืนข้างภาพม้าบนผนังสีส้ม">ผนังม้าส้ม</button>
         </div>
-        <div class="photo-foot">
-          <span data-cap>กลุ่มเพื่อนกลางคืน มีคนใส่หมวกแดง</span>
-          <a class="btn-orig" data-orig-link href="https://drive.google.com/file/d/1UC7cTEmNxxBTsfYl4EsyuK31HGyrH6sh/view" target="_blank" rel="noopener noreferrer">เปิดรูปต้นฉบับ ↗</a>
-        </div>
-      </div>
-
-      <div class="chat-stack">
-        <div class="bubble-row"><span class="sender">Magic · เช้า 25 ธ.ค.</span><div class="bubble pink">คริสมาสสีแดงที่ไทย:ฝุ่นแดง</div></div>
-        <div class="bubble-row right"><span class="sender">sutasinee · 27 ธ.ค.</span><div class="bubble">รูปที่แม่น้ำเจ้าพระยาเหมือนทุกคนเมายา</div></div>
-        <div class="bubble-row"><span class="sender">Sthira</span><div class="bubble sun">555ล่องลอย</div></div>
-      </div>
-    </article>
+        </div><div class="chat-stack"><div class="bubble-row"><span class="sender">Magic</span><div class="bubble pink">คริสมาสสีแดงที่ไทย:ฝุ่นแดง</div></div><div class="bubble-row right"><span class="sender">sutasinee</span><div class="bubble">รูปที่แม่น้ำเจ้าพระยาเหมือนทุกคนเมายา</div></div><div class="bubble-row"><span class="sender">Sthira</span><div class="bubble sun">555ล่องลอย</div></div></div></article>
 
     <!-- 10: Funniest Moment — Sthira -->
-    <article class="slide t-m-sthira" data-theme="light">
-      <span class="tag indigo">โมเมนต์ที่ฮาที่สุด · Sthira</span>
-      <h2 class="title">เชฟประเทศเกาเหลา</h2>
-
-      <div class="photo-wrap">
+    <article class="slide t-m-sthira" data-theme="light"><div class="portrait" style="--w:207.1795%;--x:-27.2277%;--y:-48.4722%"><div class="photo-wrap">
         <div class="photo-box compact">
           <img
             data-id="P0791"
             src="https://lh3.googleusercontent.com/d/1CGGaD5_qolBx4Bn_lCyaTrFpwhxFZk6P=w1280"
-            alt="ภาพแนะนำเจ้าของมุก Sthira ซึ่งเป็นคนที่หนึ่งจากซ้ายในภาพอ้างอิงสมาชิก"
+            alt="Sthira"
             referrerpolicy="no-referrer">
           <div class="photo-fallback">
-            <span>ยังโหลดภาพไม่สำเร็จ ลองกดเปิดรูปต้นฉบับดูได้เลย</span>
+            <span>โหลดรูปไม่ได้</span>
             <a class="btn-orig" href="#" target="_blank" rel="noopener noreferrer">เปิดรูปต้นฉบับ ↗</a>
           </div>
         </div>
-        <div class="member-legend" aria-label="เจ้าของมุกคือ Sthira คนที่ 1 จากซ้ายในภาพอ้างอิงนี้">
-          <div class="m-pill is-focus focus-indigo"><span>คนที่ 1</span><strong>Sthira</strong></div>
-          <div class="m-pill"><span>คนที่ 2</span><strong>sutasinee</strong></div>
-          <div class="m-pill"><span>คนที่ 3</span><strong>Magic</strong></div>
-          <div class="m-pill"><span>คนที่ 4</span><strong>ging</strong></div>
-        </div>
-        <div class="photo-foot">
-          <span>ภาพแนะนำเจ้าของมุก (ถ่ายคนละวันกับเหตุการณ์)</span>
-          <a class="btn-orig" data-orig-link href="https://drive.google.com/file/d/1CGGaD5_qolBx4Bn_lCyaTrFpwhxFZk6P/view" target="_blank" rel="noopener noreferrer">เปิดรูปต้นฉบับ ↗</a>
-        </div>
-      </div>
-
-      <p class="lead"><strong>10 พ.ค. 2026</strong> · หลังวิ่งหนีฝนจนไปจบที่ร้านปิ้งย่างด้วยกัน</p>
-      <div class="chat-stack">
-        <div class="bubble-row right"><span class="sender">Sthira</span><div class="bubble">✖️เจนซีเนียร์<br>✔️เจนซีเหนื่อย</div></div>
-        <div class="bubble-row"><span class="sender">Magic</span><div class="bubble blue">เชฟประเทศเกาเหลา คนกินเกาหัว</div></div>
-      </div>
-
-      <button class="reveal-btn indigo interactive" type="button" data-reveal="m-sthira">แตะเผยคำตอบจาก Sthira 👀</button>
-      <div class="reveal-panel" id="rev-m-sthira">
-        <div class="chat-stack">
-          <div class="bubble-row right"><span class="sender">Sthira</span><div class="bubble sun">เชฟจะไปเรียนมาใหม่นะครับ</div></div>
-          <div class="bubble-row right"><span class="sender">Sthira</span><div class="bubble sun">แต่คราวหน้าให้ร้านย่าง55</div></div>
-        </div>
-      </div>
+        </div></div><strong class="name">Sthira</strong><h2>เมื่อบิลหมาล่ากลายเป็นโจทย์พีชคณิต</h2><div class="chat-stack"><div class="bubble-row right"><span class="sender">Sthira</span><div class="bubble">@ging โทษทีเราลืมถ่าย แต่อยากรู้กิ๊งสั่งเนื้ออะไร</div></div><div class="bubble-row right"><span class="sender">Sthira</span><div class="bubble">เหลือตัวแปรเดียวจะถอดสมการได้ละ😅</div></div></div>
+      <button class="reveal-btn interactive" type="button" data-reveal="m-sthira">แตะดูคำเฉลย ↗</button>
+      <div class="reveal-panel" id="rev-m-sthira"><div class="chat-stack"><div class="bubble-row"><span class="sender">ging</span><div class="bubble">หมูสันคอ</div></div><div class="bubble-row right"><span class="sender">Sthira</span><div class="bubble">เย่ ของกิ๊ง 233.5</div></div></div></div>
     </article>
 
     <!-- 11: Funniest Moment — sutasinee -->
-    <article class="slide t-m-suta" data-theme="light">
-      <span class="tag coral">โมเมนต์ที่ฮาที่สุด · sutasinee</span>
-      <h2 class="title">เล่นกีต้าต้องใส่รองเท้า?</h2>
-
-      <div class="photo-wrap">
+    <article class="slide t-m-suta" data-theme="light"><div class="portrait" style="--w:443.9560%;--x:-44.0594%;--y:-58.3333%"><div class="photo-wrap">
         <div class="photo-box compact">
           <img
             data-id="P0791"
             src="https://lh3.googleusercontent.com/d/1CGGaD5_qolBx4Bn_lCyaTrFpwhxFZk6P=w1280"
-            alt="ภาพแนะนำเจ้าของมุก sutasinee ซึ่งเป็นคนที่สองจากซ้ายในภาพอ้างอิงสมาชิก"
+            alt="sutasinee"
             referrerpolicy="no-referrer">
           <div class="photo-fallback">
-            <span>ยังโหลดภาพไม่สำเร็จ ลองกดเปิดรูปต้นฉบับดูได้เลย</span>
+            <span>โหลดรูปไม่ได้</span>
             <a class="btn-orig" href="#" target="_blank" rel="noopener noreferrer">เปิดรูปต้นฉบับ ↗</a>
           </div>
         </div>
-        <div class="member-legend" aria-label="เจ้าของมุกคือ sutasinee คนที่ 2 จากซ้ายในภาพอ้างอิงนี้">
-          <div class="m-pill"><span>คนที่ 1</span><strong>Sthira</strong></div>
-          <div class="m-pill is-focus focus-coral"><span>คนที่ 2</span><strong>sutasinee</strong></div>
-          <div class="m-pill"><span>คนที่ 3</span><strong>Magic</strong></div>
-          <div class="m-pill"><span>คนที่ 4</span><strong>ging</strong></div>
-        </div>
-        <div class="photo-foot">
-          <span>ภาพแนะนำเจ้าของมุก (ถ่ายคนละวันกับเหตุการณ์)</span>
-          <a class="btn-orig" data-orig-link href="https://drive.google.com/file/d/1CGGaD5_qolBx4Bn_lCyaTrFpwhxFZk6P/view" target="_blank" rel="noopener noreferrer">เปิดรูปต้นฉบับ ↗</a>
-        </div>
-      </div>
+        </div></div><strong class="name">sutasinee</strong><h2>ศึกเลือก “หมา” ประจำตัว</h2><div class="chat-stack"><div class="bubble-row"><span class="sender">ging</span><div class="bubble">ทำมา 4 คน ไม่เข้ากันสักตัว555</div></div><div class="bubble-row right"><span class="sender">sutasinee</span><div class="bubble">หมาPO<br>อยากเป็นหมาองอาจบ้าง เราเตี้ยอยู่ตัวเดียว</div></div></div>
+      <button class="reveal-btn interactive" type="button" data-reveal="m-suta">แตะดูเพื่อนปลอบ ↗</button>
+      <div class="reveal-panel" id="rev-m-suta"><div class="chat-stack"><div class="bubble-row"><span class="sender">ging</span><div class="bubble">คอร์กี้สุดจะน่ารัก sexy ตูดขนมปังก้อน</div></div></div></div>
+    </article>
 
-      <p class="lead"><strong>เช้า 23 พ.ค. 2026</strong> · ก่อนนัดปีนผา Magic พิมพ์ถามชวนตีแบด แต่ดันพิมพ์ผิดไปตัวเดียว</p>
-      <div class="chat-stack">
+    <!-- 12: Funniest Moment — Magic -->
+    <article class="slide t-m-magic" data-theme="light"><div class="portrait" style="--w:453.9326%;--x:-62.3762%;--y:-49.3056%"><div class="photo-wrap">
+        <div class="photo-box compact">
+          <img
+            data-id="P0791"
+            src="https://lh3.googleusercontent.com/d/1CGGaD5_qolBx4Bn_lCyaTrFpwhxFZk6P=w1280"
+            alt="Magic"
+            referrerpolicy="no-referrer">
+          <div class="photo-fallback">
+            <span>โหลดรูปไม่ได้</span>
+            <a class="btn-orig" href="#" target="_blank" rel="noopener noreferrer">เปิดรูปต้นฉบับ ↗</a>
+          </div>
+        </div>
+        </div></div><strong class="name">Magic</strong><h2>ตีแบดหรือตีคอร์ด</h2><div class="chat-stack">
         <div class="bubble-row"><span class="sender">Magic</span><div class="bubble">@All มีใครจะเล่นกีต้าประเภทตีมั้ยคับ</div></div>
         <div class="bubble-row"><span class="sender">Magic</span><div class="bubble">ถ้ามีจะได้เอารองเท้าไป</div></div>
       </div>
 
-      <button class="reveal-btn interactive" type="button" data-reveal="m-suta">แตะเผยประโยคเด็ดของ sutasinee 🎸</button>
-      <div class="reveal-panel" id="rev-m-suta">
+      <button class="reveal-btn interactive" type="button" data-reveal="m-magic">ดูคนจับผิด ↗</button>
+      <div class="reveal-panel" id="rev-m-magic">
         <div class="chat-stack">
           <div class="bubble-row right"><span class="sender">sutasinee</span><div class="bubble sun">เล่นกีต้าต้องใส่รองเท้าด้วยเหรอ5555</div></div>
           <div class="bubble-row"><span class="sender">Magic</span><div class="bubble">กีฬา · โทดผ🥹</div></div>
-          <div class="bubble-row right"><span class="sender">sutasinee</span><div class="bubble">หยอกนะ55</div></div>
-        </div>
-      </div>
-    </article>
-
-    <!-- 12: Funniest Moment — Magic -->
-    <article class="slide t-m-magic" data-theme="light">
-      <span class="tag mint">โมเมนต์ที่ฮาที่สุด · Magic</span>
-      <h2 class="title">เงาเต้นปริศนาในสระ</h2>
-
-      <div class="photo-wrap">
-        <div class="photo-box compact">
-          <img
-            data-id="P0791"
-            src="https://lh3.googleusercontent.com/d/1CGGaD5_qolBx4Bn_lCyaTrFpwhxFZk6P=w1280"
-            alt="ภาพแนะนำเจ้าของมุก Magic ซึ่งเป็นคนที่สามจากซ้ายในภาพอ้างอิงสมาชิก"
-            referrerpolicy="no-referrer">
-          <div class="photo-fallback">
-            <span>ยังโหลดภาพไม่สำเร็จ ลองกดเปิดรูปต้นฉบับดูได้เลย</span>
-            <a class="btn-orig" href="#" target="_blank" rel="noopener noreferrer">เปิดรูปต้นฉบับ ↗</a>
-          </div>
-        </div>
-        <div class="member-legend" aria-label="เจ้าของมุกคือ Magic คนที่ 3 จากซ้ายในภาพอ้างอิงนี้">
-          <div class="m-pill"><span>คนที่ 1</span><strong>Sthira</strong></div>
-          <div class="m-pill"><span>คนที่ 2</span><strong>sutasinee</strong></div>
-          <div class="m-pill is-focus focus-mint"><span>คนที่ 3</span><strong>Magic</strong></div>
-          <div class="m-pill"><span>คนที่ 4</span><strong>ging</strong></div>
-        </div>
-        <div class="photo-foot">
-          <span>ภาพแนะนำเจ้าของมุก (ถ่ายคนละวันกับเหตุการณ์)</span>
-          <a class="btn-orig" data-orig-link href="https://drive.google.com/file/d/1CGGaD5_qolBx4Bn_lCyaTrFpwhxFZk6P/view" target="_blank" rel="noopener noreferrer">เปิดรูปต้นฉบับ ↗</a>
-        </div>
-      </div>
-
-      <p class="lead"><strong>คืน 20 มิ.ย. 2026</strong> · หลังว่ายน้ำจบ ging ไล่ส่งคลิปที่ถ่ายไว้ลงแชต แล้วสะดุดตากับเฟรมเบื้องหลัง</p>
-      <div class="chat-stack">
-        <div class="bubble-row"><span class="sender">ging (ส่งคลิป)</span><div class="bubble pink">นั่นเมจิคปะ เต้นอยู่ข้างหลัง @Magic</div></div>
-      </div>
-
-      <button class="reveal-btn mint interactive" type="button" data-reveal="m-magic">แตะดู Magic แก้ตัว 😌</button>
-      <div class="reveal-panel" id="rev-m-magic">
-        <div class="chat-stack">
-          <div class="bubble-row right"><span class="sender">Magic</span><div class="bubble sun">โบรหรือเปล่า😌</div></div>
-          <div class="bubble-row"><span class="sender">Sthira</span><div class="bubble blue">อย่าๆ ผมใส่ที่อุดหู</div></div>
         </div>
       </div>
     </article>
 
     <!-- 13: Funniest Moment — ging -->
-    <article class="slide t-m-ging" data-theme="light">
-      <span class="tag berry">โมเมนต์ที่ฮาที่สุด · ging</span>
-      <h2 class="title">แคมเปญลอยลำ</h2>
-
-      <div class="photo-wrap">
+    <article class="slide t-m-ging" data-theme="light"><div class="portrait" style="--w:374.0741%;--x:-86.6337%;--y:-56.8056%"><div class="photo-wrap">
         <div class="photo-box compact">
           <img
             data-id="P0791"
             src="https://lh3.googleusercontent.com/d/1CGGaD5_qolBx4Bn_lCyaTrFpwhxFZk6P=w1280"
-            alt="ภาพแนะนำเจ้าของมุก ging ซึ่งเป็นคนที่สี่จากซ้ายในภาพอ้างอิงสมาชิก"
+            alt="ging"
             referrerpolicy="no-referrer">
           <div class="photo-fallback">
-            <span>ยังโหลดภาพไม่สำเร็จ ลองกดเปิดรูปต้นฉบับดูได้เลย</span>
+            <span>โหลดรูปไม่ได้</span>
             <a class="btn-orig" href="#" target="_blank" rel="noopener noreferrer">เปิดรูปต้นฉบับ ↗</a>
           </div>
         </div>
-        <div class="member-legend" aria-label="เจ้าของมุกคือ ging คนที่ 4 จากซ้ายในภาพอ้างอิงนี้">
-          <div class="m-pill"><span>คนที่ 1</span><strong>Sthira</strong></div>
-          <div class="m-pill"><span>คนที่ 2</span><strong>sutasinee</strong></div>
-          <div class="m-pill"><span>คนที่ 3</span><strong>Magic</strong></div>
-          <div class="m-pill is-focus focus-berry"><span>คนที่ 4</span><strong>ging</strong></div>
-        </div>
-        <div class="photo-foot">
-          <span>ภาพแนะนำเจ้าของมุก (ถ่ายคนละวันกับเหตุการณ์)</span>
-          <a class="btn-orig" data-orig-link href="https://drive.google.com/file/d/1CGGaD5_qolBx4Bn_lCyaTrFpwhxFZk6P/view" target="_blank" rel="noopener noreferrer">เปิดรูปต้นฉบับ ↗</a>
-        </div>
-      </div>
-
-      <p class="lead"><strong>4 ต.ค. 2026</strong> · กติกาคือส่งรูป sutasinee คนละ 1 รูปประกวดตั้งรูปกลุ่ม — แต่ ging ไม่ได้มาเล่น ๆ</p>
-      <div class="chat-stack">
+        </div></div><strong class="name">ging</strong><h2>บอกคนละรูปไง</h2><div class="chat-stack">
         <div class="bubble-row"><span class="sender">Magic</span><div class="bubble">ส่งรูปพี่นวเข้าประกวดคนละ1เพื่อเปลี่ยนรูปกลุ่ม</div></div>
         <div class="bubble-row"><span class="sender">Sthira</span><div class="bubble blue">ส่งรูปเบลอแบบเจนซี</div></div>
       </div>
 
-      <button class="reveal-btn berry interactive" type="button" data-reveal="m-ging">แตะเปิดคอลเลกชันของ ging 🏆</button>
+      <button class="reveal-btn berry interactive" type="button" data-reveal="m-ging">ดูว่า ging ส่งกี่รูป ↗</button>
       <div class="reveal-panel" id="rev-m-ging">
         <div class="chat-stack">
           <div class="bubble-row right"><span class="sender">ging (ส่งรัว 4 รูป!)</span><div class="bubble pink">‘เมื่อไหร่จะเลิก’ · ‘นว approve’ · ‘เมื่อไหร่จะผ่าน’ · ‘สะตอมั้ยคะ’</div></div>
           <div class="bubble-row right"><span class="sender">ging</span><div class="bubble sun">โฮ่ๆ มั่นใจมากว่าแคมเปญนี้ลอยลำ</div></div>
-          <div class="bubble-row"><span class="sender">Magic</span><div class="bubble">แต่ละรูป ยอมๆไ</div></div>
         </div>
       </div>
     </article>
 
     <!-- 14: Group traits + Quiz Intro -->
-    <article class="slide t-cover" data-theme="light">
-      <span class="tag">พักขำแล้วมาวัดความจำกัน!</span>
-      <h2 class="title">ดีเอ็นเอชาวดินดินปี 2026</h2>
-      <p class="lead">ก่อนไปลุยเกมทาย “ใครพูด?” 4 ข้อ มาดู 3 พฤติกรรมที่เจอซ้ำบ่อยสุดในแชต</p>
-
-      <div class="sticker-grid">
-        <div class="sticker-item">
-          <strong>🌦️ แอปเช็กฝนต้องเปิดชนกัน</strong>
-          จะวิ่งหรือว่ายน้ำ ต้องมีอย่างน้อย 2 แอปขึ้นมาเถียงกันก่อนออกจากบ้านทุกที
-        </div>
-        <div class="sticker-item">
-          <strong>🏃‍♀️ กิจกรรมหลากหลายไม่พัก</strong>
-          ปีเดียวเก็บครบทั้งวิ่งสวน ว่ายน้ำ ปีนผา ปั่นจักรยาน เดินแกลเลอรี ดูคอนเสิร์ต และคาเฟ่
-        </div>
-        <div class="sticker-item">
-          <strong>😂 มุกคำพิมพ์ผิดไม่มีใครยอมใคร</strong>
-          พิมพ์ผิดตัวเดียว รอรับแรงกระแทกและเสียงหัวเราะได้ใน 10 วินาที
-        </div>
-      </div>
-
-      <div class="card" style="background:var(--sun);text-align:center;">
-        <div style="font-size:15px;font-weight:900;">🎯 เกม “ใครพูด?” · 4 ข้อเด็ด</div>
-        <div class="tiny" style="margin-top:4px;opacity:0.9;">ประโยคจริงจากแชตปี 2026 ที่ยังไม่เคยเฉลยในหน้าไหนมาก่อน กดเลือกชื่อให้ครบ หรือข้ามได้ คะแนนตอนนี้ <strong id="introScore">0</strong> / 4</div>
-      </div>
-
-      <button class="cta-btn coral interactive" data-jump="14" type="button">ลุยข้อที่ 1 เลย →</button>
-    </article>
+    <article class="slide t-cover" data-theme="light"><small>QUIZ　✳　4 ข้อ</small><h2>จำได้มั้ยใครพิมพ์?</h2><strong>คะแนน <span id="introScore">0</span> / 4</strong><button data-jump="14">ลองของ →</button></article>
 
     <!-- 15: Quiz Q1 (Answer: ging) -->
     <article class="slide t-quiz" data-theme="light" data-quiz="q1">
-      <span class="tag berry">เกมใครพูด? · ข้อ 1 / 4</span>
-      <h2 class="title">ใครเป็นคนพิมพ์ประโยคนี้?</h2>
+      <span class="tag berry">QUIZ　✳ 1 / 4</span>
+      <h2 class="title">ใครพิมพ์?</h2>
 
       <div class="quote-hero">
         <div class="quote-mark" aria-hidden="true">“</div>
-        <div class="quote-text">ซ่อมร่างสิฟะ... ซ้อมทำไม55</div>
+        <div class="quote-text">✖️เจนซีเนียร์<br>✔️เจนซีเหนื่อย</div>
       </div>
 
       <div class="quiz-opts interactive" role="group" aria-label="เลือกชื่อผู้พูดข้อ 1">
@@ -1453,7 +456,7 @@
         <button class="opt-btn" type="button" data-q="q1" data-choice="Magic">Magic</button>
         <button class="opt-btn" type="button" data-q="q1" data-choice="ging">ging</button>
       </div>
-      <button class="skip-link interactive" type="button" data-skip="q1">ข้ามข้อนี้ไปดูเฉลย</button>
+      <button class="skip-link interactive" type="button" data-skip="q1">ข้ามไปดูเฉลย</button>
 
       <div class="quiz-result" id="res-q1" aria-live="polite"></div>
       <div class="confetti-burst" id="cf-q1" aria-hidden="true"></div>
@@ -1461,12 +464,12 @@
 
     <!-- 16: Quiz Q2 (Answer: Magic) -->
     <article class="slide t-quiz" data-theme="light" data-quiz="q2">
-      <span class="tag mint">เกมใครพูด? · ข้อ 2 / 4</span>
-      <h2 class="title">ใครเป็นคนพิมพ์ประโยคนี้?</h2>
+      <span class="tag mint">QUIZ　✳ 2 / 4</span>
+      <h2 class="title">ใครพิมพ์?</h2>
 
       <div class="quote-hero">
         <div class="quote-mark" aria-hidden="true">“</div>
-        <div class="quote-text">@All competency ทะลุเลยเมื่อวันเสาร์</div>
+        <div class="quote-text">เคยเจอข้าวแช่ชาววังชุดใหญ่อลังการ เซตละ 8-900 บาท😑 ขอเป็นไพร่ต่อ</div>
       </div>
 
       <div class="quiz-opts interactive" role="group" aria-label="เลือกชื่อผู้พูดข้อ 2">
@@ -1475,7 +478,7 @@
         <button class="opt-btn" type="button" data-q="q2" data-choice="Magic">Magic</button>
         <button class="opt-btn" type="button" data-q="q2" data-choice="ging">ging</button>
       </div>
-      <button class="skip-link interactive" type="button" data-skip="q2">ข้ามข้อนี้ไปดูเฉลย</button>
+      <button class="skip-link interactive" type="button" data-skip="q2">ข้ามไปดูเฉลย</button>
 
       <div class="quiz-result" id="res-q2" aria-live="polite"></div>
       <div class="confetti-burst" id="cf-q2" aria-hidden="true"></div>
@@ -1483,12 +486,12 @@
 
     <!-- 17: Quiz Q3 (Answer: Sthira) -->
     <article class="slide t-quiz" data-theme="light" data-quiz="q3">
-      <span class="tag indigo">เกมใครพูด? · ข้อ 3 / 4</span>
-      <h2 class="title">ใครเป็นคนพิมพ์ประโยคนี้?</h2>
+      <span class="tag indigo">QUIZ　✳ 3 / 4</span>
+      <h2 class="title">ใครพิมพ์?</h2>
 
       <div class="quote-hero">
         <div class="quote-mark" aria-hidden="true">“</div>
-        <div class="quote-text">แอบคาดหวังหงส์กระพือปีกแต่โดรนคงซิ่งไม่พอ55</div>
+        <div class="quote-text">รถ bus ที่ไหน นี่มันรถไฟฟ้า</div>
       </div>
 
       <div class="quiz-opts interactive" role="group" aria-label="เลือกชื่อผู้พูดข้อ 3">
@@ -1497,7 +500,7 @@
         <button class="opt-btn" type="button" data-q="q3" data-choice="Magic">Magic</button>
         <button class="opt-btn" type="button" data-q="q3" data-choice="ging">ging</button>
       </div>
-      <button class="skip-link interactive" type="button" data-skip="q3">ข้ามข้อนี้ไปดูเฉลย</button>
+      <button class="skip-link interactive" type="button" data-skip="q3">ข้ามไปดูเฉลย</button>
 
       <div class="quiz-result" id="res-q3" aria-live="polite"></div>
       <div class="confetti-burst" id="cf-q3" aria-hidden="true"></div>
@@ -1505,12 +508,12 @@
 
     <!-- 18: Quiz Q4 (Answer: sutasinee) -->
     <article class="slide t-quiz" data-theme="light" data-quiz="q4">
-      <span class="tag coral">เกมใครพูด? · ข้อ 4 / 4</span>
-      <h2 class="title">ใครเป็นคนพิมพ์ประโยคนี้?</h2>
+      <span class="tag coral">QUIZ　✳ 4 / 4</span>
+      <h2 class="title">ใครพิมพ์?</h2>
 
       <div class="quote-hero">
         <div class="quote-mark" aria-hidden="true">“</div>
-        <div class="quote-text">รีบจัด ขึ้นระไฟผิดด้าน</div>
+        <div class="quote-text">เชฟประเทศเกาเหลา คนกินเกาหัว</div>
       </div>
 
       <div class="quiz-opts interactive" role="group" aria-label="เลือกชื่อผู้พูดข้อ 4">
@@ -1519,7 +522,7 @@
         <button class="opt-btn" type="button" data-q="q4" data-choice="Magic">Magic</button>
         <button class="opt-btn" type="button" data-q="q4" data-choice="ging">ging</button>
       </div>
-      <button class="skip-link interactive" type="button" data-skip="q4">ข้ามข้อนี้ไปดูเฉลย</button>
+      <button class="skip-link interactive" type="button" data-skip="q4">ข้ามไปดูเฉลย</button>
 
       <div class="quiz-result" id="res-q4" aria-live="polite"></div>
       <div class="confetti-burst" id="cf-q4" aria-hidden="true"></div>
@@ -1534,15 +537,11 @@
       </div>
       <p class="lead" id="scoreVerdict" style="text-align:center;font-weight:700;"></p>
       <div class="review-list" id="scoreReview"></div>
-      <button class="cta-btn interactive" data-jump="19" type="button">ไปหน้าปิดท้ายกัน →</button>
+      <button class="cta-btn interactive" data-jump="19" type="button">ส่งท้ายปี →</button>
     </article>
 
     <!-- 20: Closing -->
-    <article class="slide t-end" data-theme="dark">
-      <span class="tag coral">บทส่งท้าย · dindinn 2026</span>
-      <h2 class="title">คำตอบของคำถามแรกในวันเปิดสมุด</h2>
-
-      <div class="photo-wrap">
+    <article class="slide t-end" data-theme="dark"><small>845 รูป　✳　9 คลิป　✳　5 อัลบั้ม</small><h2>ปีหน้าเอาอีก<br>ครบสี่คนนะ</h2><div class="photo-wrap">
         <div class="photo-box">
           <img
             data-id="P0686"
@@ -1550,27 +549,11 @@
             alt="เซลฟีพวกเราสี่คนกับอาคารยอดแหลมเปิดไฟตอนกลางคืน"
             referrerpolicy="no-referrer">
           <div class="photo-fallback">
-            <span>ยังโหลดภาพไม่สำเร็จ ลองกดเปิดรูปต้นฉบับดูได้เลย</span>
+            <span>โหลดรูปไม่ได้</span>
             <a class="btn-orig" href="#" target="_blank" rel="noopener noreferrer">เปิดรูปต้นฉบับ ↗</a>
           </div>
         </div>
-        <div class="photo-foot">
-          <span>เซลฟีสี่คนกับอาคารยอดแหลมเปิดไฟ</span>
-          <a class="btn-orig" data-orig-link href="https://drive.google.com/file/d/1hSyus9ug5L-9Qi-2dgeZ8l9X8ITbK44p/view" target="_blank" rel="noopener noreferrer">เปิดรูปต้นฉบับ ↗</a>
-        </div>
-      </div>
-
-      <p class="lead" style="opacity:0.95;">
-        “ปี 2026 กลุ่มดินดินเราทำอะไรสนุกๆกันมาบ้าง” — คำตอบไม่ได้อยู่แค่ในรูป 845 ภาพ หรือ 2,585 รายการในแชต แต่อยู่ในทุกครั้งที่พวกเราเช็กแอปฝนพร้อมกัน ปั่นจักรยานข้ามคืน และหัวเราะกับคำพิมพ์ผิดของกันและกัน ขอบคุณที่อยู่ข้าง ๆ กันมาทั้งปีนะ
-      </p>
-
-      <div class="card soft-dark" style="text-align:center;">
-        <div class="tiny" style="opacity:0.8;">จากแชต 25 ต.ค. 2026 · sutasinee</div>
-        <div style="font-size:14.5px;font-weight:800;margin-top:4px;color:var(--sun);">“รอดูปี27 จะมีคอนไหนที่ได้ดูอีกพร้อมกัน4คน จะมีไหมม”</div>
-      </div>
-
-      <button class="cta-btn interactive" id="replayBtn" type="button">เล่นใหม่อีกครั้ง ↻</button>
-    </article>
+        </div><p>“รอดูปี27 จะมีคอนไหนที่ได้ดูอีกพร้อมกัน4คน จะมีไหมม”</p><small>sutasinee • 25 ต.ค.</small><button id="replayBtn">วนอีกรอบ ↻</button></article>
 
   </section>
 
@@ -1797,31 +780,31 @@
       const panel = document.getElementById('rev-' + key);
       if (!panel) return;
       panel.classList.add('open');
-      btn.style.display = 'none';
+      btn.style.display = 'none'; panel.scrollIntoView({block:'nearest'});
     });
   });
 
   // Quiz state & logic (4 separate slides, 1 speaker each, shuffled)
   const QUIZ = {
     q1: {
-      quote: 'ซ่อมร่างสิฟะ... ซ้อมทำไม55',
-      answer: 'ging',
-      context: 'พูดเมื่อ 22 มิ.ย. 2026 ตอนรีวิวไปแช่ออนเซนแล้วเผลอพิมพ์ “ซ้อมร่าง” แทน “ซ่อมร่าง” จนต้องรีบตบมุกแก้ตัวเอง!'
+      quote: 'เจนซีเนียร์ ✖️ / เจนซีเหนื่อย ✔️',
+      answer: 'Sthira',
+      context: 'Sthira พิมพ์ไว้คืน 10 พ.ค. 2026 หลังวันวิ่งและกินปิ้งย่างกันแบบจัดเต็ม'
     },
     q2: {
-      quote: '@All competency ทะลุเลยเมื่อวันเสาร์',
-      answer: 'Magic',
-      context: 'พูดเมื่อ 25 พ.ค. 2026 หลังวันปีนผา โดยหยิบศัพท์สายทำงานมาแซวกราฟสุขภาพ จนเพื่อนสงสัยว่าเอามาใช้วัดเรื่องนี้ได้ด้วยเหรอ!'
+      quote: 'ขอเป็นไพร่ต่อ',
+      answer: 'ging',
+      context: 'ging พิมพ์ตอบเมื่อคุยเรื่องข้าวแช่ก่อนทริปบางกระเจ้า วันที่ 21 ส.ค. 2026'
     },
     q3: {
-      quote: 'แอบคาดหวังหงส์กระพือปีกแต่โดรนคงซิ่งไม่พอ55',
-      answer: 'Sthira',
-      context: 'พูดเมื่อ 30 ธ.ค. 2026 ตอนคุยกันเรื่องโชว์โดรนช่วงปลายปี ที่ทั้งสวยทั้งเงียบกว่าพลุ แต่แอบลุ้นท่ากระพือปีก'
+      quote: 'รถ bus ที่ไหน นี่มันรถไฟฟ้า',
+      answer: 'sutasinee',
+      context: 'sutasinee แซว Magic คืน 31 ส.ค. 2026 หลังส่งรูปแล้วบอกว่า “ขึ้นรถ bus✨”'
     },
     q4: {
-      quote: 'รีบจัด ขึ้นระไฟผิดด้าน',
-      answer: 'sutasinee',
-      context: 'พูดเมื่อ 13 ก.ย. 2026 หลังเจอกันแล้วรีบบึ่งไปงานต่อ ดันรีบจนขึ้นรถไฟผิดฝั่ง (และรีบพิมพ์แก้ตามมาว่า *รถไฟ)'
+      quote: 'เชฟประเทศเกาเหลา คนกินเกาหัว',
+      answer: 'Magic',
+      context: 'Magic แซวคืน 10 พ.ค. 2026 หลังมื้อปิ้งย่างที่ต้องลุ้นฝีมือย่างกันเอง'
     }
   };
   const QUIZ_ORDER = ['q1', 'q2', 'q3', 'q4'];
@@ -1943,13 +926,7 @@
     const introScore = document.getElementById('introScore');
     if (introScore) introScore.textContent = String(score);
 
-    const verdicts = [
-      'โอเค ปีหน้าต้องมาจอยกันให้บ่อยขึ้นกว่าเดิมแล้ว!',
-      'จำได้แบบพอหอมปากหอมคอ ลองย้อนกลับไปอ่านโมเมนต์กันได้นะ',
-      'กำลังพอดี ๆ จำได้ครึ่งนึง อีกครึ่งสงสัยหลับก่อน 22.00 น. 😄',
-      'หูไวมาก! อ่านแชตครบแทบทุกมุกเลยนะเนี่ย ✨',
-      'ระดับแฟนพันธุ์แท้กลุ่มดินดิน! จำเสียงเพื่อนได้ทุกประโยค 🏆'
-    ];
+    const verdicts = ['อยู่กรุ๊ปเดียวกันแน่นะ','จำได้หนึ่ง ที่เหลืออ่านผ่าน','จำครึ่ง ลืมครึ่ง','อีกนิดเป็นแอดมิน','จำแม่นกว่า LINE อีก!'];
     let vText = verdicts[score];
     if (skipped > 0 || unanswered > 0) {
       vText += ` (ข้าม/ยังไม่ตอบ ${skipped + unanswered} ข้อ)`;
@@ -1992,7 +969,7 @@
   }
 
   function syncChrome() {
-    const isDark = slides[current].dataset.theme === 'dark';
+    stage.dataset.page=current+1; const isDark = slides[current].dataset.theme === 'dark';
     stage.classList.toggle('is-dark', isDark);
     pageCounter.textContent = `${String(current + 1).padStart(2, '0')} / ${TOTAL}`;
     segs.forEach((s, i) => {
@@ -2075,16 +1052,4 @@
   updateScoreSummary();
   syncChrome();
 })();
-</script>
-
-<!--
-บันทึกการตรวจสอบภายใน (ไม่แสดงบนหน้าสตอรี):
-1. การตรวจข้อมูลไฟล์แนบ: ตรวจครบ 854 แถวใน 02-Media.csv (P0001–P0845 และ V001–V009 ยอด A01–A05 = 60, 321, 217, 114, 142 รวม A04 มีวิดีโอ 9 คลิป) และตรวจยอด 20 ภาพเด่นใน TXT ตรงกับ CSV ทุกอักขระ 20/20 พร้อมอ่านบันทึกแชต LINE ครบทั้งช่วง 20 ก.พ. – 31 ธ.ค. 2026 (2,585 รายการ / 195 วัน) และคำบรรยายฉาก 113 ช่วงครบถ้วน
-2. ภาพใน PDF ที่เห็นจริง: แสดงผลหน้า 1–32 ของ 01-dindinn-Atlas.pdf (หน้า 1 ภาพอ้างอิงสมาชิก P0791, หน้า 2 ภาพเด่น 20 รูป, และหน้า 3–32 คือ S01–S30) และตรวจสอบภาพที่ฝังทั้ง 19 รูป (P0791, P0013, P0026, P0045, P0057, P0116, P0135, P0184, P0371, P0432, P0472, P0542, P0549, P0615, P0634, P0674, P0686, P0716, P0744, P0749 รวม 20 รายการเด่นครบทุกอัลบั้ม) โดยงดใช้ P0352
-3. ส่วนที่อาศัยข้อความ: สถิติทั้งหมด (รายคน รายเดือน ชั่วโมงสูงสุด และยอดสื่อในแชตแยกจาก Drive) คำพูดตรงต้นฉบับ เรื่องเล่าในแชตช่วงที่ไม่มีอัลบั้ม คำอธิบายฉาก และยอดวิดีโอ 9 คลิป (ไม่สรุปเนื้อหาตลอดคลิป) อาศัยข้อมูลจาก 03-LINE-and-scenes.txt
-4. หน้าโมเมนต์ทั้ง 4 คน: เนื่องจากมุกทั้ง 4 เรื่องเกิดในแชต จึงใช้ภาพอ้างอิงสมาชิกเต็มกรอบ (P0791) พร้อมแถบเน้นชื่อและลำดับซ้ายไปขวาใต้กรอบภาพ เพื่อป้องกันการระบุตัวบุคคลผิดและแยกชัดว่าไม่ใช่วันที่เกิดมุก
-5. การทดสอบลิงก์จริง: ไม่สามารถทดสอบการโหลด URL จาก Google Drive ภายในสภาพแวดล้อมนี้ได้ โค้ดจึงใช้ referrerpolicy="no-referrer" ให้เบราว์เซอร์โหลดตรง มี fallback ลอง thumbnail URL หนึ่งครั้ง และแสดงปุ่มเปิดรูปต้นฉบับปลอดภัยทุกภาพ
-6. ไม่แสดงชื่อไฟล์ รหัสภาพ รหัสคลิป รหัสอัลบั้ม เลขหน้า เลขบรรทัด หรือลิงก์ดิบให้ผู้ชมเห็นหรือได้ยินบนหน้าสตอรีทุกสถานะ (เก็บ data-id ไว้เฉพาะแอตทริบิวต์เบื้องหลังเท่านั้น)
--->
-</body>
-</html>
+</script></body></html>
