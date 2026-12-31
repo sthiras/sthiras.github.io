@@ -4,9 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>dindinn Wrapped 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500&amp;display=swap">
 <style>*{box-sizing:border-box;margin:0}
-:root{--font:"Sukhumvit Set","Noto Sans Thai",Tahoma,sans-serif;--sun:#e1ff37;--mint:#16ef94}
-body{background:#111;display:grid;place-items:center;height:100dvh;font:700 18px/1.32 var(--font);overflow:hidden}
+:root{--font:"Mitr","Sukhumvit Set","Noto Sans Thai",Tahoma,sans-serif;--sun:#e1ff37;--mint:#16ef94}
+body{background:#111;display:grid;place-items:center;height:100dvh;font:300 18px/1.32 var(--font);overflow:hidden}
 .stage{--bg:#5220ec;--fg:#fff7df;--ac:#d6ff29;--art:#fc60b8;position:relative;isolation:isolate;display:flex;flex-direction:column;width:min(100vw,480px);height:min(100dvh,960px);overflow:hidden;container-type:inline-size;background:var(--bg);color:var(--fg);transition:background .25s}
 .stage:is([data-page="2"],[data-page="8"],[data-page="14"],[data-page="19"]){--bg:#131313;--ac:#29f780;--art:#622afa}
 .stage:is([data-page="3"],[data-page="7"],[data-page="13"],[data-page="16"]){--bg:#ff8ec9;--fg:#180828;--art:#ff4c28;--ac:#3017bc}
@@ -21,32 +24,33 @@ body{background:#111;display:grid;place-items:center;height:100dvh;font:700 18px
 .topbar{padding:max(12px,env(safe-area-inset-top)) 5cqw 0}
 .progress,.meta-row,.navbar,.p-head,.switcher,.month-chart{display:flex;align-items:center;justify-content:space-between;gap:3px}
 .seg{height:4px;background:currentColor;flex:1;opacity:.23}.seg.done,.seg.current{opacity:1}.seg.current{background:var(--ac)}
-.meta-row{margin-top:11px;font-size:15px}.brand-pill{font-weight:900}.brand-dot:before{content:"✳";color:var(--ac);font-size:23px;vertical-align:middle}
+.meta-row{margin-top:11px;font-size:15px}.brand-pill{font-weight:500}.brand-dot:before{content:"✳";color:var(--ac);font-size:23px;vertical-align:middle}
 .navbar{padding:5px 5cqw max(10px,env(safe-area-inset-bottom));font-size:13px}
+strong{font-weight:500}
 button,a{cursor:pointer;color:inherit;font:inherit}
-button{border:none;background:var(--fg);color:var(--bg);font-weight:900;padding:12px 24px;border-radius:100px;font-size:5cqw}
+button{border:none;background:var(--fg);color:var(--bg);font-weight:400;padding:12px 24px;border-radius:100px;font-size:5cqw}
 button:active{scale:.96}.nav-btn,.skip-link{background:none;color:inherit;padding:9px 3px;font-size:16px}.nav-btn:disabled{opacity:.25}
 .slides{flex:1;position:relative;min-height:0}
 .slide{display:none;position:absolute;inset:0;overflow:auto;scrollbar-width:none;flex-direction:column;text-align:center;padding:14px 5.5cqw;gap:clamp(10px,1.8dvh,21px);font-size:5cqw}
 .slide.active{display:flex}.slide>*{flex:none}.slide>:first-child{margin-top:auto}.slide>:last-child{margin-bottom:auto}
-h1,h2,big,.quote-text,.name,.score-ring strong{font-weight:900;font-size:10.4cqw;line-height:1.15;letter-spacing:-.035em;text-wrap:balance}
+h1,h2,big,.quote-text,.name,.score-ring strong{font-weight:500;font-size:10.4cqw;line-height:1.15;letter-spacing:-.035em;text-wrap:balance}
 h1{font-size:16.4cqw;line-height:1.04;transform:rotate(-4deg);z-index:2;text-align:left;padding-left:3cqw;text-shadow:0 5px #21059b}
 h1 span,big,.t-chat>strong,.t-night>strong,.score-ring strong{color:var(--ac)}
 big,.score-ring strong{font-size:26cqw;line-height:1}
-small,.tag,.sender,.p-sub,.rm{font-size:4cqw;font-weight:800}
+small,.tag,.sender,.p-sub,.rm{font-size:4cqw;font-weight:400}
 .photo-box{position:relative;overflow:hidden;height:min(34dvh,72cqw);background:#181818;border-radius:5cqw;cursor:zoom-in}
 .photo-box img{display:block;width:100%;height:100%;object-fit:cover}
 .photo-box img.is-hidden,.photo-fallback,.reveal-panel,.quiz-result,.quote-mark{display:none}
 .photo-fallback.show{display:grid;height:100%;align-content:center;color:white;font-size:15px}
 .tall.photo-box{height:min(42dvh,92cqw);border-radius:48% 48% 4% 4%;transform:rotate(3deg);margin:0 3cqw}
-.tape,.name{background:var(--ac);color:var(--bg);transform:rotate(-4deg);padding:8px 2px;margin:-7cqw -8cqw 4cqw;font-weight:900}
+.tape,.name{background:var(--ac);color:var(--bg);transform:rotate(-4deg);padding:8px 2px;margin:-7cqw -8cqw 4cqw;font-weight:500}
 .switcher{flex-wrap:wrap;margin-top:8px;justify-content:center}
 .sw-btn{font-size:3.45cqw;background:none;color:inherit;border:1px solid currentColor;padding:7px 1.7cqw}
 .sw-btn.active,.is-correct{background:var(--ac);color:var(--bg);border-color:transparent}
 .chat-stack,.person-bars,.review-list{display:grid;gap:10px;text-align:left}
 .bubble-row{display:grid;justify-items:start;gap:2px}
 .right{justify-items:end}.sender{padding-inline:8px}
-.bubble{background:#fff8e9;color:#121213;padding:8px 15px;border-radius:3px 21px 21px;max-width:96%;font-weight:800;text-wrap:pretty}
+.bubble{background:#fff8e9;color:#121213;padding:8px 15px;border-radius:3px 21px 21px;max-width:96%;font-weight:300;text-wrap:pretty}
 .right .bubble{background:#17141a;color:white;border-radius:21px 3px 21px 21px}
 .portrait{position:relative;isolation:isolate;width:min(48cqw,24dvh);align-self:center;margin-block:5cqw 0}
 .portrait:before{inset:-16%;width:132%;background:repeating-conic-gradient(var(--ac) 0 10deg,transparent 10deg 20deg)}
@@ -119,7 +123,7 @@ small,.tag,.sender,.p-sub,.rm{font-size:4cqw;font-weight:800}
     gap: 10px;
     color: #F8FAFC;
     font-size: 12.5px;
-    font-weight: 600;
+    font-weight:400;
   }
   .zoom-actions { display: flex; gap: 8px; flex-shrink: 0; }
   .zoom-close {
@@ -130,13 +134,13 @@ small,.tag,.sender,.p-sub,.rm{font-size:4cqw;font-weight:800}
     color: #FFF;
     font-family: var(--font);
     font-size: 12px;
-    font-weight: 800;
+    font-weight:400;
     cursor: pointer;
   }
 
   /* Utility */
   .tiny { font-size: 10.5px; line-height: 1.38; opacity: 0.78; }
-  .row-note { font-size: 11.5px; line-height: 1.4; font-weight: 600; }
+  .row-note { font-size: 11.5px; line-height: 1.4; font-weight:400; }
   .sticker-grid { display: grid; gap: 8px; }
   .sticker-item {
     background: #FFF;
@@ -182,6 +186,36 @@ small,.tag,.sender,.p-sub,.rm{font-size:4cqw;font-weight:800}
       transition: none !important;
     }
   }
+
+/* Keep each story within the space between the two navigation bars. */
+@media (max-height:820px){
+  .meta-row{margin-top:5px}
+  .topbar{padding-top:max(8px,env(safe-area-inset-top))}
+  .navbar{padding-top:0;padding-bottom:max(6px,env(safe-area-inset-bottom))}
+  .slide,.slide:has([data-album-group]),.slide:has(.open){
+    gap:8px;padding:10px 5cqw;font-size:min(4.75cqw,19px)
+  }
+  .slide h2{font-size:min(9.6cqw,40px)}
+  .slide:has([data-album-group]) h2{font-size:min(8.7cqw,36px)}
+  .slide:has([data-album-group]) .photo-box{height:min(28dvh,62cqw)}
+  .slide .chat-stack,.person-bars,.review-list,.quiz-opts{gap:5px}
+  .bubble-row{gap:1px}
+  .bubble{padding:6px 12px;max-width:100%}
+  .sender,small,.tag,.rm,.p-sub{font-size:min(3.8cqw,16px)}
+  .switcher{margin-top:6px}
+  .sw-btn{padding:6px 1.4cqw}
+  .portrait{width:min(45cqw,22dvh)}
+  .slide:has(.open) .portrait{width:min(34cqw,16dvh)}
+  .reveal-panel .bubble{font-size:min(5cqw,20px)}
+  .quote-text{margin:3cqw 0;padding:4cqw 3cqw;font-size:min(8.4cqw,36px)}
+  .month-chart{margin:2cqw 0}
+  .score-ring strong{font-size:21cqw}
+  .slide button:not(.sw-btn){padding-block:10px}
+  .slides.fitted .slide.active{
+    inset:50% 0 auto;min-height:100%;overflow:visible;
+    transform:translateY(-50%) scale(var(--fit,1));transform-origin:center;
+  }
+}
 </style>
 </head>
 <body>
@@ -535,7 +569,7 @@ small,.tag,.sender,.p-sub,.rm{font-size:4cqw;font-weight:800}
         <strong id="finalScore">0</strong>
         <span>เต็ม 4 คะแนน</span>
       </div>
-      <p class="lead" id="scoreVerdict" style="text-align:center;font-weight:700;"></p>
+      <p class="lead" id="scoreVerdict" style="text-align:center;font-weight:500;"></p>
       <div class="review-list" id="scoreReview"></div>
       <button class="cta-btn interactive" data-jump="19" type="button">ส่งท้ายปี →</button>
     </article>
@@ -780,7 +814,7 @@ small,.tag,.sender,.p-sub,.rm{font-size:4cqw;font-weight:800}
       const panel = document.getElementById('rev-' + key);
       if (!panel) return;
       panel.classList.add('open');
-      btn.style.display = 'none'; panel.scrollIntoView({block:'nearest'});
+      btn.style.display = 'none'; if (compactScreen.matches) fitStoryPage(); else panel.scrollIntoView({block:'nearest'});
     });
   });
 
@@ -886,6 +920,7 @@ small,.tag,.sender,.p-sub,.rm{font-size:4cqw;font-weight:800}
       `<div style="margin-top:4px;">${info.context}</div>` +
       `<button class="next-inline interactive" type="button" data-jump-next="${nextSlide}">${nextLabel}</button>`;
 
+    fitStoryPage();
     resBox.querySelector('[data-jump-next]').addEventListener('click', (e) => {
       e.stopPropagation();
       goTo(nextSlide);
@@ -980,6 +1015,7 @@ small,.tag,.sender,.p-sub,.rm{font-size:4cqw;font-weight:800}
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === TOTAL - 1;
     navHint.textContent = current === TOTAL - 1 ? 'ครบ 20 หน้าแล้ว!' : 'แตะซ้าย–ขวา หรือปัดได้';
+    fitStoryPage();
   }
 
   // Button jumps
@@ -1047,6 +1083,24 @@ small,.tag,.sender,.p-sub,.rm{font-size:4cqw;font-weight:800}
     else if (e.key === 'ArrowLeft') goTo(current - 1);
   });
 
+
+  const storyArea = document.getElementById('slidesWrap');
+  const compactScreen = window.matchMedia('(max-height:820px)');
+  function fitStoryPage(){
+    if (!compactScreen.matches) return;
+    const page = slides[current];
+    const space = storyArea.clientHeight;
+    const height = page.offsetHeight;
+    if (height && space) page.style.setProperty('--fit', Math.min(1, space / height));
+  }
+  storyArea.classList.add('fitted');
+  if ('ResizeObserver' in window) {
+    const storyObserver = new ResizeObserver(fitStoryPage);
+    storyObserver.observe(storyArea);
+    slides.forEach(page => storyObserver.observe(page));
+  }
+  window.addEventListener('resize', fitStoryPage);
+  if (document.fonts) document.fonts.ready.then(fitStoryPage);
   // Initial render
   QUIZ_ORDER.forEach(k => renderQuizSlide(k, false));
   updateScoreSummary();
