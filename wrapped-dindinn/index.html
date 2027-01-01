@@ -92,13 +92,13 @@ small,.tag,.sender,.p-sub,.rm{font-size:4cqw;font-weight:400}
     position: fixed;
     inset: 0;
     z-index: 100;
-    background: rgba(10,12,24,0.94);
+    background: #101016;
     display: none;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 12px;
-    padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px calc(env(safe-area-inset-bottom, 0px) + 16px);
+    padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left));
   }
   .zoom-modal.open { display: flex; }
   .zoom-stage {
@@ -116,27 +116,56 @@ small,.tag,.sender,.p-sub,.rm{font-size:4cqw;font-weight:400}
     border-radius: 10px;
   }
   .zoom-bar {
-    width: 100%;
-    max-width: 520px;
+    width: min(100%, 560px);
+    flex: none;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    color: #F8FAFC;
-    font-size: 12.5px;
-    font-weight:400;
+    gap: 12px;
+    color: #fafafa;
+    font-size: 14px;
+    font-weight: 400;
   }
-  .zoom-actions { display: flex; gap: 8px; flex-shrink: 0; }
-  .zoom-close {
-    padding: 7px 14px;
-    border-radius: 99px;
-    border: 2px solid #FFF;
-    background: transparent;
-    color: #FFF;
-    font-family: var(--font);
-    font-size: 12px;
-    font-weight:400;
+  #zoomCaption {
+    min-width: 0;
+    line-height: 1.45;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .zoom-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+  }
+  #zoomOrig, #zoomClose {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font: 400 13px/1.3 var(--font);
+    text-decoration: none;
+    white-space: nowrap;
+    color: #101016;
+    background: #fff;
     cursor: pointer;
+  }
+  #zoomClose { color: #fff; background: transparent; border-color: #ffffff66; }
+  .zoom-actions svg { flex: none; width: 16px; height: 16px; }
+  .zoom-actions :focus-visible { outline: 2px solid #dcff37; outline-offset: 3px; }
+  @media(max-width: 389px) {
+    #zoomClose { width: 44px; padding: 0; }
+    #zoomClose span { display: none; }
+    #zoomOrig { padding: 0 12px; }
+    .zoom-bar { gap: 8px; font-size: 13px; }
+  }
+  @media(max-width: 319px) {
+    .zoom-bar { flex-direction: column; }
+    #zoomCaption { text-align: center; }
   }
 
   /* Utility */
@@ -233,7 +262,7 @@ small,.tag,.sender,.p-sub,.rm{font-size:4cqw;font-weight:400}
 .active :is(.laugh,svg){animation:pop .5s ease-out}
 
 /* Moving album strips. Each set is wider than the stage even with three portraits. */
-.slide .reel{--frame:min(31dvh,68cqw);width:100cqw;align-self:center;overflow:hidden;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.slide .reel{--frame:min(31dvh,68cqw);width:100cqw;align-self:center;overflow:hidden;touch-action:pan-y pinch-zoom;overscroll-behavior-x:contain;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 @media(max-height:820px){.slide .reel{--frame:min(28dvh,62cqw)}}
 .reel-track{position:relative;padding-block:1.6cqw 6cqw}
 .reel-track,.reel-set{display:flex;width:max-content;align-items:flex-start}
@@ -759,8 +788,8 @@ small,.tag,.sender,.p-sub,.rm{font-size:4cqw;font-weight:400}
   <div class="zoom-bar">
     <span id="zoomCaption"></span>
     <div class="zoom-actions">
-      <a class="btn-orig" id="zoomOrig" href="#" target="_blank" rel="noopener noreferrer" style="background:#FFF;color:#1A1B2E;border-color:#FFF;">เปิดรูปต้นฉบับ ↗</a>
-      <button class="zoom-close" id="zoomClose" type="button">ปิด ✕</button>
+      <a class="btn-orig" id="zoomOrig" href="#" target="_blank" rel="noopener noreferrer">เปิดรูปต้นฉบับ<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+      <button class="zoom-close" id="zoomClose" type="button" aria-label="ปิดรูปขยาย"><span>ปิด</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></button>
     </div>
   </div>
 </div>
@@ -950,26 +979,107 @@ small,.tag,.sender,.p-sub,.rm{font-size:4cqw;font-weight:400}
         bend(twins[i],center+period);
       });
     }
-    wrap.addEventListener('pointerdown',e=>{
-      if(!e.isPrimary || e.button!==0) return;
+    // Touch events keep their initial target even when the moving strip wraps.
+    const nativeTouch = 'ontouchstart' in window;
+    let velocity = 0;
+    function begin(id,x,y,time) {
+      velocity=0;
       suppress=false;
-      start={id:e.pointerId,x:e.clientX,last:e.clientX};
+      start={id,x,y,last:x,time,dragging:false};
+    }
+    function drag(id,x,y,time) {
+      if(!start || start.id!==id) return false;
+      if(!start.dragging){
+        const dx=Math.abs(x-start.x), dy=Math.abs(y-start.y);
+        if(Math.max(dx,dy)<4) return false;
+        if(dy>dx){ start=null; return false; }
+        start.dragging=true;
+        suppress=true;
+      }
+      const delta=start.last-x;
+      if(delta!==0){
+        const dt=Math.max(8,time-start.time);
+        const speed=Math.max(-1800,Math.min(1800,delta*1000/dt));
+        velocity=velocity===0 ? speed : speed*.55+velocity*.45;
+        start.time=time;
+        start.last=x;
+        move(delta);
+      }
+      return true;
+    }
+    function finish(id,time,cancelled=false) {
+      if(!start || start.id!==id) return;
+      if(cancelled || !start.dragging || time-start.time>90) velocity=0;
+      start=null;
+    }
+    function advance(ms){
+      if(start) return;
+      // Integrate exponential decay so a flick travels the same distance at 60 or 120 Hz.
+      const decay=Math.exp(-ms/195);
+      const distance=reelSpeed*ms/1000 + (velocity-reelSpeed)*.195*(1-decay);
+      velocity=reelSpeed+(velocity-reelSpeed)*decay;
+      move(distance);
+    }
+    function disengage(){
+      start=null;
+      velocity=reelSpeed;
+      suppress=false;
+    }
+    if(nativeTouch){
+      wrap.addEventListener('touchstart',e=>{
+        if(e.touches.length!==1){disengage();return;}
+        const t=e.touches[0];
+        begin(t.identifier,t.clientX,t.clientY,e.timeStamp);
+      },{passive:true});
+      wrap.addEventListener('touchmove',e=>{
+        if(!start || e.touches.length!==1) return;
+        const t=e.touches[0];
+        if(drag(t.identifier,t.clientX,t.clientY,e.timeStamp) && e.cancelable) e.preventDefault();
+      },{passive:false});
+      wrap.addEventListener('touchend',e=>{
+        if(!start) return;
+        for(const t of Array.from(e.changedTouches)){
+          if(t.identifier!==start.id) continue;
+          if(drag(t.identifier,t.clientX,t.clientY,e.timeStamp) && e.cancelable) e.preventDefault();
+          finish(t.identifier,e.timeStamp);
+          break;
+        }
+      },{passive:false});
+      wrap.addEventListener('touchcancel',disengage,{passive:true});
+    }
+    function usePointer(e){
+      return !(nativeTouch && e.pointerType==='touch');
+    }
+    wrap.addEventListener('pointerdown',e=>{
+      if(!usePointer(e) || !e.isPrimary || e.button!==0) return;
+      begin(e.pointerId,e.clientX,e.clientY,e.timeStamp);
     });
     wrap.addEventListener('pointermove',e=>{
-      if(!start || start.id!==e.pointerId) return;
-      if(!suppress && Math.abs(e.clientX-start.x)<7) return;
-      if(!suppress && wrap.setPointerCapture) wrap.setPointerCapture(e.pointerId);
-      suppress=true;
-      move(start.last-e.clientX);
-      start.last=e.clientX;
+      if(!usePointer(e) || !start || start.id!==e.pointerId) return;
+      const capture=!start.dragging;
+      if(drag(e.pointerId,e.clientX,e.clientY,e.timeStamp) && capture && wrap.setPointerCapture){
+        try {wrap.setPointerCapture(e.pointerId);} catch {}
+      }
     });
-    for(const event of ['pointerup','pointercancel','lostpointercapture']){
-      wrap.addEventListener(event,()=>{start=null;});
-    }
+    wrap.addEventListener('pointerup',e=>{
+      if(!usePointer(e) || !start || start.id!==e.pointerId) return;
+      drag(e.pointerId,e.clientX,e.clientY,e.timeStamp);
+      finish(e.pointerId,e.timeStamp);
+    });
+    wrap.addEventListener('pointercancel',e=>{
+      if(usePointer(e)) finish(e.pointerId,e.timeStamp,true);
+    });
+    wrap.addEventListener('lostpointercapture',e=>{
+      // A child losing implicit capture to the wrapper is not a release.
+      if(usePointer(e) && e.target===wrap) finish(e.pointerId,e.timeStamp,true);
+    });
+    wrap.addEventListener('pointerleave',e=>{
+      if(usePointer(e) && !wrap.hasPointerCapture?.(e.pointerId)) finish(e.pointerId,e.timeStamp);
+    });
     wrap.addEventListener('click',e=>{
       if(suppress && e.detail){e.preventDefault();e.stopPropagation();suppress=false;}
     },true);
-    return {prepare,move,reset(){offset=0;track.style.transform='';}};
+    return {prepare,move,advance,disengage,reset(){disengage();offset=0;track.style.transform='';}};
   }
   document.querySelectorAll('[data-album-group]').forEach(wrap=>{
     albums.set(wrap.closest('.slide'),makeAlbum(wrap));
@@ -981,12 +1091,13 @@ small,.tag,.sender,.p-sub,.rm{font-size:4cqw;font-weight:400}
     album?.prepare();
     albums.get(slides[current+1])?.prepare();
     if(!album) return;
+    album.disengage();
     album.move(0);
     let last=performance.now();
     function tick(now){
       const elapsed=Math.max(0,Math.min(100,now-last));
       last=now;
-      album.move(reelSpeed*elapsed/1000);
+      album.advance(elapsed);
       frameId=requestAnimationFrame(tick);
     }
     frameId=requestAnimationFrame(tick);
